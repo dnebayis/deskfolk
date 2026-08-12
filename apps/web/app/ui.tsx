@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { useEffect, useState, type ReactNode } from "react";
 import { useAccount, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
+import { deploymentReady } from "./contracts";
 
 const links = [
   ["/home", "Home"], ["/mint", "Mint"], ["/activate", "Activate"],
@@ -50,8 +51,8 @@ export function TxButton({ label, request }: { label: string; request: Request }
   const { isConnected, chainId } = useAccount();
   const { data: hash, error, isPending, writeContract } = useWriteContract();
   const receipt = useWaitForTransactionReceipt({ hash });
-  const disabled = !isConnected || chainId !== 46_630 || isPending || receipt.isLoading;
-  const text = error ? "TRY AGAIN" : receipt.isSuccess ? "CONFIRMED" : receipt.isLoading ? "CONFIRMING" : isPending ? "CHECK WALLET" : label;
+  const disabled = !deploymentReady || !isConnected || chainId !== 46_630 || isPending || receipt.isLoading;
+  const text = !deploymentReady ? "DEPLOYMENT PENDING" : error ? "TRY AGAIN" : receipt.isSuccess ? "CONFIRMED" : receipt.isLoading ? "CONFIRMING" : isPending ? "CHECK WALLET" : label;
   return <button className="action" disabled={disabled} onClick={() => writeContract(request as never)}>{text}</button>;
 }
 

@@ -1,4 +1,4 @@
-import { contracts } from "../contracts";
+import { contracts, deploymentReady } from "../contracts";
 import { Page } from "../ui";
 
 const explorer = "https://explorer.testnet.chain.robinhood.com/address/";
@@ -10,7 +10,8 @@ export default function DocsPage() {
     <h2>Rebalancing</h2><p>After 30 days, the beneficial owner may burn 5,625 DESK to change lanes. The old lane is settled first. The new lane starts at its current index, so historical rewards cannot be captured.</p>
     <h2>Anvil market</h2><p>Only activated NFTs can enter. The AMM opens once at a 1,500,000 DESK reserve and stays open while each payout remains solvent. Sellers receive 14,400 DESK. Random purchases commit 15,600 DESK before a future-block selection that anyone may finalize; specific purchases cost 16,200 DESK immediately. Inventory stops ETF accrual and resumes at the current index after sale.</p>
     <h2>Staking and loans</h2><p>Stakers retain ETF beneficial ownership and share 70% of AMM fees and loan income. Withdrawal requires a 24-hour cooldown. Active NFTs can borrow 7,500 DESK for 7, 14 or 30 days at 15% APR, with a 0.5% origination fee and three-day grace period. Liquidation sells collateral into the AMM, restores principal, pays a 150 DESK keeper incentive and returns residual equity to the borrower.</p>
-    <h2>Canonical testnet contracts</h2><div className="addresses">{addresses.map(([name, address]) => <a href={`${explorer}${address}`} target="_blank" rel="noreferrer" key={name}><span>{name}</span><code>{address}</code></a>)}</div>
+    <h2>{deploymentReady ? "Canonical testnet contracts" : "Testnet deployment pending"}</h2>
+    {deploymentReady ? <div className="addresses">{addresses.map(([name, address]) => <a href={`${explorer}${address}`} target="_blank" rel="noreferrer" key={name}><span>{name}</span><code>{address}</code></a>)}</div> : <p className="notice">The previous testnet suite is historical. Transaction controls stay disabled until the corrected contracts are redeployed and verified.</p>}
     <p className="notice">TESTNET ONLY · UNAUDITED · TOKENIZED SECURITIES MAY REQUIRE ELIGIBILITY AND KYC ON MAINNET.</p></article>
   </Page>;
 }

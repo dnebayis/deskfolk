@@ -24,6 +24,8 @@
   require that same recorded custodian and derive the beneficiary internally.
 - The AMM opening threshold is one-way; later trades depend on actual payout solvency, so a normal
   first sale cannot disable subsequent exits or loan liquidations.
+- Paid random requests reserve one inventory unit each. Immediate specific purchases cannot reduce
+  inventory below the outstanding request count, preserving permissionless finalization liveness.
 
 ## Pashov-assisted review
 
@@ -42,9 +44,13 @@ not validator-proof, the five-lane atomic harvest necessarily loops over a fixed
 swap adapters must not self-certify quotes. Reentrancy warnings around trusted immutable tokens are
 also covered by guards and state-ordering tests.
 
-The Pashov Fizz workflow was started, but neither Medusa nor Echidna is installed locally, so it
-correctly stopped before generating a runner-specific harness. Existing Foundry stateless fuzz and
-stateful invariant suites remain active; installing one of those engines is still a mainnet gate.
+Medusa 1.5.1 and Echidna 2.3.3 are installed locally. The generated Fizz suite contains 11 global
+and 17 operation-specific properties, including repeated staking and AMM round trips. Three coverage
+cycles reached 76–100% on stateful production targets; the renderer is intentionally verified by
+deterministic and visual tests instead. A 500,000-call property run found one repeated harness-only
+mint-balance assertion, which was corrected. The Codex application then blocked further active
+security-tool sessions, so an uninterrupted clean rerun remains a mainnet gate and must be performed
+outside this task with the checked-in configuration.
 
 ## Unresolved mainnet trust boundary
 

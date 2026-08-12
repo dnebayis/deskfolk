@@ -1,0 +1,35 @@
+[
+  {"name":"DeskfolkNFT","sourcePath":"src/DeskfolkNFT.sol","functions":[
+    {"name":"mint","inputs":[{"name":"quantity","type":"uint256"}],"tier":"primary"},
+    {"name":"finalizeSeed","inputs":[{"name":"tokenId","type":"uint256"}],"tier":"primary"},
+    {"name":"transferFrom","inputs":[{"name":"from","type":"address"},{"name":"to","type":"address"},{"name":"tokenId","type":"uint256"}],"tier":"primary"}
+  ]},
+  {"name":"MandateRegistry","sourcePath":"src/MandateRegistry.sol","functions":[
+    {"name":"activate","inputs":[{"name":"tokenId","type":"uint256"},{"name":"mandate","type":"uint8"}],"tier":"primary"},
+    {"name":"rebalance","inputs":[{"name":"tokenId","type":"uint256"},{"name":"newMandate","type":"uint8"}],"tier":"primary"},
+    {"name":"claim","inputs":[{"name":"tokenId","type":"uint256"}],"tier":"primary"}
+  ]},
+  {"name":"DeskAMM","sourcePath":"src/DeskAMM.sol","functions":[
+    {"name":"sellNFT","inputs":[{"name":"tokenId","type":"uint256"},{"name":"minOut","type":"uint256"}],"tier":"primary"},
+    {"name":"requestRandomNFT","inputs":[{"name":"commitment","type":"bytes32"},{"name":"maxIn","type":"uint256"}],"tier":"primary"},
+    {"name":"finalizeRandomNFT","inputs":[{"name":"buyer","type":"address"}],"tier":"primary"},
+    {"name":"buySpecificNFT","inputs":[{"name":"tokenId","type":"uint256"},{"name":"maxIn","type":"uint256"}],"tier":"primary"}
+  ]},
+  {"name":"DeskStakingVault","sourcePath":"src/DeskStakingVault.sol","functions":[
+    {"name":"stake","inputs":[{"name":"tokenId","type":"uint256"}],"tier":"primary"},
+    {"name":"notifyReward","inputs":[{"name":"amount","type":"uint256"}],"tier":"secondary"},
+    {"name":"claim","inputs":[{"name":"tokenId","type":"uint256"}],"tier":"primary"},
+    {"name":"startWithdrawal","inputs":[{"name":"tokenId","type":"uint256"}],"tier":"primary"},
+    {"name":"withdraw","inputs":[{"name":"tokenId","type":"uint256"}],"tier":"primary"}
+  ]},
+  {"name":"DeskLoanVault","sourcePath":"src/DeskLoanVault.sol","functions":[
+    {"name":"borrow","inputs":[{"name":"tokenId","type":"uint256"},{"name":"duration","type":"uint32"}],"tier":"primary"},
+    {"name":"repay","inputs":[{"name":"tokenId","type":"uint256"}],"tier":"primary"},
+    {"name":"liquidate","inputs":[{"name":"tokenId","type":"uint256"}],"tier":"primary"}
+  ]},
+  {"name":"RevenueRouter","sourcePath":"src/RevenueRouter.sol","functions":[
+    {"name":"route","inputs":[{"name":"amount","type":"uint256"}],"tier":"primary"},
+    {"name":"harvestAll","inputs":[{"name":"adapters","type":"address[5]"},{"name":"minOuts","type":"uint256[5]"}],"tier":"primary"},
+    {"name":"executeBuyback","inputs":[{"name":"bucket","type":"uint8"},{"name":"adapter","type":"address"},{"name":"minOut","type":"uint256"}],"tier":"secondary"}
+  ]}
+]

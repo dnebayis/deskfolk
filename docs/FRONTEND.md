@@ -12,6 +12,11 @@ transactions. No gradients, glassmorphism, AI imagery, generic card mosaics, bri
 theme, or decorative dashboard chrome are permitted. Acceptance remains 360px mobile and standard
 desktop widths.
 
+Transaction controls require both nonzero addresses and the matching
+`NEXT_PUBLIC_DEPLOYMENT_REVISION=deskamm-r2` marker. The marker remains unset while a local contract
+revision is newer than the published testnet suite; buttons then show `DEPLOYMENT PENDING` and the
+docs route does not present historical addresses as canonical.
+
 Final browser QA exercised every top-level route at desktop size and repeated `/home` and `/mint`
 at a 360×800 viewport. Navigation, active states, transaction controls, canonical-address links and
 responsive layout rendered without browser-console errors. Evidence is stored under

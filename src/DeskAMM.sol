@@ -162,12 +162,17 @@ contract DeskAMM is Ownable, Pausable, ReentrancyGuard, IERC721Receiver {
         // No receiver callback means selection cannot be observed and reverted mid-finalization.
         nft.transferFrom(address(this), buyer, tokenId);
         desk.safeTransfer(msg.sender, FINALIZER_REWARD);
-        _distributeFee(RANDOM_BUY_FEE - FINALIZER_REWARD);
+        // The documented 70/10 staker/creator shares are calculated on the full market fee.
+        // Permissionless-finalizer compensation is charged against the AMM's retained share.
+        _distributeFee(RANDOM_BUY_FEE);
         emit NFTBought(tokenId, buyer, request.paid, false);
     }
 
     function buySpecificNFT(uint256 tokenId, uint256 maxIn) external whenNotPaused nonReentrant {
         if (_inventoryIndex[tokenId] == 0) revert NotInInventory();
+        // Every paid random request must retain one fulfillable inventory slot. Specific buyers
+        // may only consume inventory that is not already economically reserved for those requests.
+        if (_inventory.length <= outstandingRandomRequests) revert InventoryReserved();
         uint256 total = BASE_PRICE + SPECIFIC_BUY_FEE;
         if (total > maxIn) revert Slippage();
         _buy(tokenId, total, SPECIFIC_BUY_FEE, true);

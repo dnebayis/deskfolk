@@ -310,11 +310,39 @@ contract DeskfolkSystemTest is Test {
         vm.stopPrank();
         (uint64 selectionBlock,,) = amm.randomRequests(creator);
         vm.roll(uint256(selectionBlock) + 1);
+        uint256 stakingBefore = desk.balanceOf(address(staking));
+        uint256 creatorBefore = desk.balanceOf(creator);
         vm.prank(liquidator);
         uint256 bought = amm.finalizeRandomNFT(creator);
         assertEq(nft.ownerOf(bought), creator);
         assertEq(desk.balanceOf(liquidator), 10 ether);
+        assertEq(desk.balanceOf(address(staking)) - stakingBefore, 420 ether);
+        assertEq(desk.balanceOf(creator) - creatorBefore, 60 ether);
         assertEq(amm.outstandingRandomRequests(), 0);
+    }
+
+    function testSpecificBuyCannotConsumeInventoryReservedForRandomRequest() public {
+        uint256 tokenId = _mintAndActivate(alice, 0);
+        vm.startPrank(alice);
+        nft.approve(address(amm), tokenId);
+        amm.sellNFT(tokenId, 14_400 ether);
+        vm.stopPrank();
+
+        vm.startPrank(creator);
+        desk.approve(address(amm), 15_600 ether);
+        amm.requestRandomNFT(keccak256("reserved-inventory"), 15_600 ether);
+        vm.stopPrank();
+
+        vm.startPrank(bob);
+        desk.approve(address(amm), 16_200 ether);
+        vm.expectRevert(DeskAMM.InventoryReserved.selector);
+        amm.buySpecificNFT(tokenId, 16_200 ether);
+        vm.stopPrank();
+
+        (uint64 selectionBlock,,) = amm.randomRequests(creator);
+        vm.roll(uint256(selectionBlock) + 1);
+        amm.finalizeRandomNFT(creator);
+        assertEq(nft.ownerOf(tokenId), creator);
     }
 
     function testAllowlistedModuleCannotInventCustodyOrRedirectRewards() public {

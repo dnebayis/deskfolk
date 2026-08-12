@@ -13,6 +13,8 @@ export const contracts = {
 };
 
 export const deployed = Object.values(contracts).every((item) => item !== zero);
+export const deploymentReady =
+  deployed && process.env.NEXT_PUBLIC_DEPLOYMENT_REVISION === "deskamm-r2";
 
 export const erc20Abi = [
   { type: "function", name: "approve", stateMutability: "nonpayable", inputs: [{ name: "spender", type: "address" }, { name: "amount", type: "uint256" }], outputs: [{ type: "bool" }] },

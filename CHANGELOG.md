@@ -39,3 +39,13 @@
 - Verified all 17 contracts in the current canonical suite on the Robinhood testnet Blockscout.
 - Completed final browser QA across all six product routes and captured updated 360px home/mint
   screenshots with zero browser-console errors.
+- Added a 28-property Fizz harness covering supply, lane, custody, reward, market, staking and loan
+  accounting; its first 500,000-call run exposed and corrected a harness-only mint-balance assertion.
+- Reserved AMM inventory against already-paid random requests so an immediate specific purchase
+  cannot make a committed random purchase impossible to finalize.
+- Corrected random-finalization fee accounting so 70% of the full 600 DESK fee reaches stakers,
+  10% reaches the creator, and the 10 DESK finalizer reward comes from the retained AMM share.
+- Marked the published testnet addresses as superseded by these local contract changes; a fresh
+  testnet deployment is required before public testing resumes.
+- Added a frontend deployment-revision guard that disables transactions and canonical-address links
+  until the corrected testnet bytecode is deployed and verified.

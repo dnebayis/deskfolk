@@ -2,6 +2,10 @@
 
 ## Robinhood Testnet (46630)
 
+> **Historical/superseded addresses.** They remain linked for transaction history, but the current
+> local AMM bytecode has two post-deployment corrections. No address below is canonical for the next
+> test round; a complete redeployment and verification pass is pending.
+
 Deployer: [`0x346827F28c5a824CFfBbdEaaed5282AFB8C75361`](https://explorer.testnet.chain.robinhood.com/address/0x346827F28c5a824CFfBbdEaaed5282AFB8C75361)
 
 | Contract | Address |

@@ -10,6 +10,10 @@ Testnet uses MockETF tokens and MockSwapAdapter. The deployer is an encrypted ca
 
 ## Current deployment
 
+> **Superseded — do not use for new testing.** Local DeskAMM bytecode now reserves inventory for
+> paid random requests and calculates the 70/10 fee shares from the full random-buy fee. Redeploy the
+> suite and replace every address before resuming public flows.
+
 The mock-backed suite was deployed on 2026-08-12 from
 `0x346827F28c5a824CFfBbdEaaed5282AFB8C75361`. All 29 deployment and setup receipts succeeded.
 Contract addresses and transaction-level records are in `docs/ADDRESSES.md` and

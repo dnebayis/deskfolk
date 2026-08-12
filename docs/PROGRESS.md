@@ -21,6 +21,9 @@
 - [x] Verify all 17 current contracts against source on the Robinhood testnet explorer.
 - [x] Re-run route-by-route desktop and 360px mobile browser QA with zero console errors.
 - [x] Run Pashov Solidity Auditor/X-Ray review and resolve every confirmed high-impact finding.
-- [ ] Install Medusa or Echidna and complete the Pashov Fizz external fuzz harness.
+- [x] Install Medusa/Echidna and implement the Pashov Fizz harness with 28 economic properties.
+- [x] Complete a 500,000-call Medusa pass and correct its single harness-only assertion class.
+- [ ] Re-run the full external fuzz campaign outside this Codex task; the app blocks active security-tool sessions.
+- [ ] Redeploy the locally corrected AMM suite to Robinhood testnet and refresh every public address.
 - [ ] Repeat time-gated operations on the public testnet after their real deadlines.
 - [ ] Mainnet readiness approved.

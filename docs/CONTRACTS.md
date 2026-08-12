@@ -28,7 +28,10 @@ The core suite is deployed on Robinhood Chain testnet. Addresses live in `docs/A
   captured by a future activator. Stale quotes and slippage over 2% revert.
 - `DeskAMM`: accepts activated NFTs only. Its opening condition latches permanently, while each sale
   checks payout solvency. Random buys commit funds before future-block selection and can be finalized
-  by anyone; specific buys remain immediate. Inventory never earns ETF assets.
+  by anyone. Specific buys remain immediate but cannot consume inventory already reserved for paid
+  random requests. Inventory never earns ETF assets. Random-finalization rewards are paid from the
+  retained AMM share, so the full 600 DESK fee still routes 420 DESK to stakers and 60 DESK to the
+  creator.
 - `DeskStakingVault`: distributes 70% of AMM and loan income through an index and enforces a 24-hour
   exit delay without taking the depositor's ETF beneficiary status.
 - `DeskLoanVault`: lends 7,500 DESK for 7, 14, or 30 days at 15% APR, with a 0.5% origination fee,

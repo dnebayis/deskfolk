@@ -15,3 +15,8 @@ lcov.info
 .DS_Store
 .audit-*/
 .playwright-cli/
+fizz_data/corpus_*/
+fizz_data/crytic-export/
+fizz_data/logs_medusa/
+fizz_data/test_results_*/
+fizz_data/slither_results.json
