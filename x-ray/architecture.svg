@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="995" height="645" viewBox="0 0 398 258" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 8 6" refX="8" refY="3"
+      markerWidth="4" markerHeight="3" orient="auto">
+      <path d="M0.5,0.5 L7,3 L0.5,5.5" fill="none" stroke="#94A3B8"
+        stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <filter id="shadow" x="-6%" y="-8%" width="112%" height="128%">
+      <feDropShadow dx="0" dy="0.5" stdDeviation="0.8"
+        flood-color="#000" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+  <rect width="398" height="258" fill="#F8F9FB" rx="3"/>
+  <text x="199" y="11" text-anchor="middle" font-size="6" font-weight="700" fill="#1E293B">Deskfolk Architecture</text>
+  <rect x="124" y="16" width="150" height="10" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.4"/>
+  <rect x="129" y="18.5" width="5" height="5" rx="2.5" fill="#fff" stroke="#E2E5EA" stroke-width="0.4"/>
+  <text x="137" y="22.5" font-size="3.5" fill="#1E293B">Actor</text>
+  <rect x="169" y="18.5" width="5" height="5" rx="1.5" fill="#fff" stroke="#E2E5EA" stroke-width="0.4"/>
+  <rect x="170" y="19.5" width="0.8" height="3" rx="0.4" fill="#3B82F6"/>
+  <text x="177" y="22.5" font-size="3.5" fill="#1E293B">Protocol</text>
+  <rect x="217" y="18.5" width="5" height="5" rx="1.5" fill="#fff" stroke="#E2E5EA" stroke-width="0.4"/>
+  <rect x="218" y="19.5" width="0.8" height="3" rx="0.4" fill="#F59E0B"/>
+  <text x="225" y="22.5" font-size="3.5" fill="#1E293B">External</text>
+  <rect x="20.0" y="84.0" width="358.0" height="102.0" rx="5" fill="#EDEEF2"/>
+  <text x="375.0" y="89.0" text-anchor="end" font-size="3.5" fill="#94A3B8" font-weight="500">Core Protocol</text>
+  <path d="M95.3,46.0 C95.3,70.0 85.0,70.0 85.0,94.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M95.3,46.0 C95.3,70.0 209.8,70.0 209.8,94.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M227.3,46.0 C227.3,70.0 323.8,70.0 323.8,94.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M227.3,46.0 C227.3,70.0 209.8,70.0 209.8,94.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M85.0,114.0 C85.0,135.0 103.5,135.0 103.5,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M85.0,114.0 C85.0,135.0 208.5,135.0 208.5,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M209.8,114.0 C209.8,135.0 103.5,135.0 103.5,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M209.8,114.0 C209.8,135.0 315.3,135.0 315.3,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M323.8,114.0 C323.8,135.0 208.5,135.0 208.5,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M323.8,114.0 C323.8,135.0 315.3,135.0 315.3,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M323.8,114.0 Q369.5,166.0 320.6,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M320.6,156.0 Q371.5,166.0 317.4,218.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M208.5,176.0 C208.5,197.0 190.8,197.0 190.8,218.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <g filter="url(#shadow)">
+    <rect x="33.1" y="32.0" width="124.4" height="14" rx="7" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <text x="95.3" y="40.8" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Users</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="179.5" y="32.0" width="95.6" height="14" rx="7" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <text x="227.3" y="40.8" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Executors</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="30.0" y="94.0" width="110.0" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="33.0" y="97.0" width="1.4" height="14" rx="0.6" fill="#3B82F6"/>
+    <text x="85.0" y="103.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Identity</text>
+    <text x="85.0" y="108.5" text-anchor="middle" font-size="3.5" fill="#64748B">NFT / Renderer / Mandates</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="162.0" y="94.0" width="95.6" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="165.0" y="97.0" width="1.4" height="14" rx="0.6" fill="#3B82F6"/>
+    <text x="209.8" y="103.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Anvil</text>
+    <text x="209.8" y="108.5" text-anchor="middle" font-size="3.5" fill="#64748B">AMM / Staking / Loans</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="279.6" y="94.0" width="88.4" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="282.6" y="97.0" width="1.4" height="14" rx="0.6" fill="#3B82F6"/>
+    <text x="323.8" y="103.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Revenue Router</text>
+    <text x="323.8" y="108.5" text-anchor="middle" font-size="3.5" fill="#64748B">60 / 25 / 7 / 3 / 5</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="61.1" y="156.0" width="84.8" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="64.1" y="159.0" width="1.4" height="14" rx="0.6" fill="#3B82F6"/>
+    <text x="103.5" y="165.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Ownership</text>
+    <text x="103.5" y="170.5" text-anchor="middle" font-size="3.5" fill="#64748B">beneficial custody</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="167.9" y="156.0" width="81.2" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="170.9" y="159.0" width="1.4" height="14" rx="0.6" fill="#3B82F6"/>
+    <text x="208.5" y="165.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">ETF Vault</text>
+    <text x="208.5" y="170.5" text-anchor="middle" font-size="3.5" fill="#64748B">five lane indexes</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="271.1" y="156.0" width="88.4" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="274.1" y="159.0" width="1.4" height="14" rx="0.6" fill="#3B82F6"/>
+    <text x="315.3" y="165.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">DESK</text>
+    <text x="315.3" y="170.5" text-anchor="middle" font-size="3.5" fill="#64748B">fixed supply / burn</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="275.0" y="218.0" width="84.8" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="278.0" y="221.0" width="1.4" height="14" rx="0.6" fill="#F59E0B"/>
+    <text x="317.4" y="227.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Swap Adapter</text>
+    <text x="317.4" y="232.5" text-anchor="middle" font-size="3.5" fill="#64748B">external execution</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="128.6" y="218.0" width="124.4" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="131.6" y="221.0" width="1.4" height="14" rx="0.6" fill="#F59E0B"/>
+    <text x="190.8" y="227.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">ETF Assets</text>
+    <text x="190.8" y="232.5" text-anchor="middle" font-size="3.5" fill="#64748B">SGOV / SPY / QQQ / SOXX / SLV</text>
+  </g>
+  <rect x="72.5" y="65.0" width="35.2" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="90.1" y="70.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">mint activate</text>
+  <rect x="136.1" y="65.0" width="32.8" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="152.5" y="70.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">trade borrow</text>
+  <rect x="255.5" y="65.0" width="40.0" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="275.5" y="70.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">execute harvest</text>
+  <rect x="202.1" y="65.0" width="32.8" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="218.5" y="70.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">settle loans</text>
+  <rect x="75.5" y="130.0" width="37.6" height="6.0" rx="1" fill="#EDEEF2"/>
+  <text x="94.3" y="135.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">resolve rights</text>
+  <rect x="130.4" y="130.0" width="32.8" height="6.0" rx="1" fill="#EDEEF2"/>
+  <text x="146.8" y="135.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">index claims</text>
+  <rect x="137.9" y="122.0" width="37.6" height="6.0" rx="1" fill="#EDEEF2"/>
+  <text x="156.7" y="127.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">record custody</text>
+  <rect x="245.0" y="130.0" width="35.2" height="6.0" rx="1" fill="#EDEEF2"/>
+  <text x="262.6" y="135.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">fees reserves</text>
+  <rect x="248.6" y="122.0" width="35.2" height="6.0" rx="1" fill="#EDEEF2"/>
+  <text x="266.2" y="127.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">notify assets</text>
+  <rect x="303.2" y="130.0" width="32.8" height="6.0" rx="1" fill="#EDEEF2"/>
+  <text x="319.6" y="135.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">buyback flow</text>
+  <rect x="349.2" y="177.0" width="28.0" height="6.0" rx="1" fill="#EDEEF2"/>
+  <text x="363.2" y="182.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">swap quote</text>
+  <rect x="182.1" y="192.0" width="35.2" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="199.7" y="197.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">hold mandates</text>
+</svg>

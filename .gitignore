@@ -1,0 +1,17 @@
+.env
+.env.local
+.secrets/
+node_modules/
+lib/
+.next/
+dist/
+out/
+cache/
+broadcast/
+coverage/
+lcov.info
+*.log
+*.tsbuildinfo
+.DS_Store
+.audit-*/
+.playwright-cli/

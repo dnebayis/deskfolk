@@ -1,0 +1,26 @@
+# Progress
+
+- [x] Product and economic specification locked.
+- [x] Repository documentation foundation created.
+- [x] Testnet deployer funded and encrypted locally.
+- [x] Core contracts implemented, deployed and submitted for explorer verification.
+- [x] Market contracts implemented, deployed and covered by integration tests.
+- [x] Pixel frontend implemented with live transaction-state controls and 360px/desktop layouts.
+- [x] Local chain deployment rehearsal completed.
+- [x] Robinhood testnet contracts deployed in dependency order.
+- [x] Robinhood testnet non-time-locked economic flow completed and receipt-verified.
+- [x] Validate rebalance, staking exit and overdue liquidation against a time-advanced testnet fork.
+- [x] Run stateful invariants across randomized mint, activation and rebalance transitions.
+- [x] Make Foundry dependency installation reproducible in a clean CI checkout.
+- [x] Implement exact 0.00055 ETH mint forwarding and update payment tests.
+- [x] Replace numeric metadata traits and text-bearing SVGs with named, text-free portraits.
+- [x] Split the frontend into user-facing routes and integrate RainbowKit plus night mode.
+- [x] Apply Pashov review findings for reward timing, AMM liveness, random buys and trait reveals.
+- [x] Preserve zero-staker fee accounting and bind module rights to provable NFT custody.
+- [x] Complete the security-hardened public flow with delayed seed finalization and atomic ETF harvest.
+- [x] Verify all 17 current contracts against source on the Robinhood testnet explorer.
+- [x] Re-run route-by-route desktop and 360px mobile browser QA with zero console errors.
+- [x] Run Pashov Solidity Auditor/X-Ray review and resolve every confirmed high-impact finding.
+- [ ] Install Medusa or Echidna and complete the Pashov Fizz external fuzz harness.
+- [ ] Repeat time-gated operations on the public testnet after their real deadlines.
+- [ ] Mainnet readiness approved.

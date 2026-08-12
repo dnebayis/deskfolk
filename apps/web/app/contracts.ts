@@ -1,0 +1,51 @@
+import type { Address } from "viem";
+
+const zero = "0x0000000000000000000000000000000000000000" as Address;
+const address = (value?: string) => (value?.startsWith("0x") && value.length === 42 ? value : zero) as Address;
+
+export const contracts = {
+  desk: address(process.env.NEXT_PUBLIC_DESK_TOKEN),
+  nft: address(process.env.NEXT_PUBLIC_DESKFOLK_NFT),
+  mandates: address(process.env.NEXT_PUBLIC_MANDATE_REGISTRY),
+  amm: address(process.env.NEXT_PUBLIC_DESK_AMM),
+  staking: address(process.env.NEXT_PUBLIC_STAKING_VAULT),
+  loans: address(process.env.NEXT_PUBLIC_LOAN_VAULT),
+};
+
+export const deployed = Object.values(contracts).every((item) => item !== zero);
+
+export const erc20Abi = [
+  { type: "function", name: "approve", stateMutability: "nonpayable", inputs: [{ name: "spender", type: "address" }, { name: "amount", type: "uint256" }], outputs: [{ type: "bool" }] },
+] as const;
+
+export const nftAbi = [
+  { type: "function", name: "mint", stateMutability: "payable", inputs: [{ name: "quantity", type: "uint256" }], outputs: [] },
+  { type: "function", name: "finalizeSeed", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [{ name: "seed", type: "uint256" }] },
+  { type: "function", name: "approve", stateMutability: "nonpayable", inputs: [{ name: "to", type: "address" }, { name: "tokenId", type: "uint256" }], outputs: [] },
+] as const;
+
+export const mandateAbi = [
+  { type: "function", name: "activate", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }, { name: "mandate", type: "uint8" }], outputs: [] },
+  { type: "function", name: "rebalance", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }, { name: "newMandate", type: "uint8" }], outputs: [] },
+  { type: "function", name: "claim", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [{ type: "uint256" }] },
+] as const;
+
+export const ammAbi = [
+  { type: "function", name: "sellNFT", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }, { name: "minOut", type: "uint256" }], outputs: [] },
+  { type: "function", name: "requestRandomNFT", stateMutability: "nonpayable", inputs: [{ name: "commitment", type: "bytes32" }, { name: "maxIn", type: "uint256" }], outputs: [] },
+  { type: "function", name: "finalizeRandomNFT", stateMutability: "nonpayable", inputs: [{ name: "buyer", type: "address" }], outputs: [{ name: "tokenId", type: "uint256" }] },
+  { type: "function", name: "buySpecificNFT", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }, { name: "maxIn", type: "uint256" }], outputs: [] },
+] as const;
+
+export const stakingAbi = [
+  { type: "function", name: "stake", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [] },
+  { type: "function", name: "claim", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [{ type: "uint256" }] },
+  { type: "function", name: "startWithdrawal", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [] },
+  { type: "function", name: "withdraw", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [] },
+] as const;
+
+export const loanAbi = [
+  { type: "function", name: "borrow", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }, { name: "duration", type: "uint32" }], outputs: [] },
+  { type: "function", name: "repay", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [] },
+  { type: "function", name: "liquidate", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [] },
+] as const;

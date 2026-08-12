@@ -1,0 +1,13 @@
+{
+  "name": "deskfolk",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm --filter web lint",
+    "test": "forge test -vv",
+    "test:all": "forge test -vv && pnpm build",
+    "docs:check": "bash scripts/check-doc-sync.sh"
+  },
+  "packageManager": "pnpm@10.15.1"
+}

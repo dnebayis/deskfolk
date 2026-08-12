@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: forge install OpenZeppelin/openzeppelin-contracts@v5.1.0 --no-git
+      - run: forge install foundry-rs/forge-std@v1.9.4 --no-git
+      - run: forge fmt --check
+      - run: forge test -vv
+      - run: forge build --sizes
+
+  frontend-and-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @deskfolk/web typecheck
+      - run: pnpm build
+      - run: pnpm docs:check
+        env:
+          DOCS_BASE_SHA: ${{ github.event.pull_request.base.sha }}

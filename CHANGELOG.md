@@ -1,0 +1,41 @@
+# Changelog
+
+## Unreleased
+
+- Established the Deskfolk specification, repository policy, testnet workflow, and documentation.
+- Implemented the fixed-supply token, NFT, renderer, mandate, ETF index, routing, AMM, staking and loan contracts.
+- Added unit, integration and fuzz coverage plus local and Robinhood testnet deployment workflows.
+- Built the responsive pixel-office frontend with wallet, network and transaction-state handling.
+- Deployed the mock-backed suite to Robinhood Chain testnet and submitted explorer verification.
+- Replaced the first test deployment after finding no-staker fee lockup and underfunded liquidation;
+  the next iteration retained unallocated fees at source and removed free collateral transfer.
+- Replaced the second deployment after alternate-wallet liquidation analysis; canonical liquidation
+  now routes collateral through DeskAMM, restores full principal, pays the keeper, and returns equity.
+- Added stateful invariant coverage for burn conservation, lane population, collection supply and
+  per-wallet mint limits across randomized activation and rebalance sequences.
+- Made clean-clone CI reproducible by installing pinned Foundry dependencies instead of relying on
+  an untracked local library directory.
+- Added reentrancy protection to every mandate state transition and zero-address validation for
+  immutable distribution recipients after the static-analysis review.
+- Changed minting to exactly 0.00055 ETH per NFT with immediate forwarding to the immutable deployer
+  recipient and explicit wrong-value tests.
+- Rebuilt metadata and SVG portraits with named traits, symmetric face/shoulder geometry, centered
+  heads, playful office objects and no image text.
+- Replaced the single dashboard frontend with six linked routes, RainbowKit wallet connection,
+  faded off-white styling and an optional night mode.
+- Fixed temporal reward capture by making ETF purchase and five-lane reward indexing one atomic
+  population snapshot; zero-holder revenue can no longer be captured by a first activator.
+- Latched AMM opening, added per-sale reserve checks, and replaced revertible random buys with a
+  prepaid future-block request/finalize flow.
+- Replaced same-transaction NFT seeds with permissionless post-mint finalization; ETF vaults now use
+  received-balance accounting and deferred liquidation credits.
+- Preserved 70/20/10 accounting with zero stakers and bound every module action to provable custody.
+- Redeployed the security-hardened suite and completed the full two-phase Robinhood testnet flow,
+  including delayed seed finalization, atomic ETF harvest, AMM round-trip, staking and loan repayment.
+- Updated Pashov security skills, completed a twelve-perspective review plus X-Ray and Slither, and
+  recorded Medusa/Echidna Fizz completion as a remaining mainnet gate.
+- Split the public exercise script into explicit phases so future-block seed entropy is tested rather
+  than bypassed by a same-block script simulation.
+- Verified all 17 contracts in the current canonical suite on the Robinhood testnet Blockscout.
+- Completed final browser QA across all six product routes and captured updated 360px home/mint
+  screenshots with zero browser-console errors.
