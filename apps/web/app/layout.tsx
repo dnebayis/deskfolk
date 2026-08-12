@@ -4,6 +4,7 @@ import "@fontsource/press-start-2p";
 import "./globals.css";
 import { Providers } from "./providers";
 import { SiteHeader } from "./ui";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://deskfolk.vercel.app"),
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body><Providers><SiteHeader />{children}</Providers></body>
+      <body><Providers><SiteHeader />{children}</Providers><SpeedInsights /></body>
     </html>
   );
 }
