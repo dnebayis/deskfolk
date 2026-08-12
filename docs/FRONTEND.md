@@ -13,9 +13,10 @@ theme, or decorative dashboard chrome are permitted. Acceptance remains 360px mo
 desktop widths.
 
 Transaction controls require both nonzero addresses and the matching
-`NEXT_PUBLIC_DEPLOYMENT_REVISION=deskamm-r2` marker. The marker remains unset while a local contract
-revision is newer than the published testnet suite; buttons then show `DEPLOYMENT PENDING` and the
-docs route does not present historical addresses as canonical.
+`NEXT_PUBLIC_DEPLOYMENT_REVISION=deskamm-r2` marker. The canonical 2026-08-12 redeployment now carries
+that marker and the current addresses in `.env.example`; buttons are enabled when the application is
+built with those values. If local bytecode moves ahead again, clear or change the marker so buttons
+show `DEPLOYMENT PENDING` and `/docs` does not present historical addresses as canonical.
 
 Final browser QA exercised every top-level route at desktop size and repeated `/home` and `/mint`
 at a 360×800 viewport. Navigation, active states, transaction controls, canonical-address links and

@@ -24,6 +24,6 @@
 - [x] Install Medusa/Echidna and implement the Pashov Fizz harness with 28 economic properties.
 - [x] Complete a 500,000-call Medusa pass and correct its single harness-only assertion class.
 - [ ] Re-run the full external fuzz campaign outside this Codex task; the app blocks active security-tool sessions.
-- [ ] Redeploy the locally corrected AMM suite to Robinhood testnet and refresh every public address.
+- [x] Redeploy the locally corrected AMM suite to Robinhood testnet and refresh every public address.
 - [ ] Repeat time-gated operations on the public testnet after their real deadlines.
 - [ ] Mainnet readiness approved.

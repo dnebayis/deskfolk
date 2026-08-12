@@ -49,3 +49,7 @@
   testnet deployment is required before public testing resumes.
 - Added a frontend deployment-revision guard that disables transactions and canonical-address links
   until the corrected testnet bytecode is deployed and verified.
+- Redeployed the complete corrected suite on Robinhood testnet, source-verified all 17 contracts,
+  refreshed the frontend environment template and restored the `deskamm-r2` transaction guard.
+- Stored the testnet deployer key only in the local gitignored `.env`, while retaining the encrypted
+  keystore as recovery material; no credential or broadcast cache is tracked by Git.

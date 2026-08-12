@@ -1,5 +1,48 @@
 # Deployment Log
 
+## Corrected AMM deployment (current canonical suite)
+
+The locally corrected suite was redeployed by
+`0x346827F28c5a824CFfBbdEaaed5282AFB8C75361` on Robinhood Chain testnet (`46630`) on
+2026-08-12. This deployment reserves AMM inventory for paid random requests and applies the
+documented 70/20/10 fee split to the full random-buy fee. Every receipt returned status `1` and all
+17 contracts passed Blockscout source verification.
+
+| Block | Operation | Transaction hash | Result |
+| ---: | --- | --- | --- |
+| 99901664 | Deploy corrected DESKToken | `0x822bef412283b88db2227feba5b41c4f292c44691f4224d17004ebfdf4929577` | Success |
+| 99901674 | Deploy corrected DeskfolkNFT | `0xeb903ea097dfc9f6778315ffec0981569416573b54eb5c80168c3c1e1115a258` | Success |
+| 99901687 | Deploy corrected BeneficialOwnerRegistry | `0x87af798ce5158b90e54f0b2b0ee43501f17d0a34a53ee14a0f3824422007712b` | Success |
+| 99901702 | Deploy corrected MandateRegistry | `0xa3eb60144de265d8616a269b798bf860b7f0e8a9b425fd63bbc7d3047f3ab3d9` | Success |
+| 99901715 | Deploy corrected Mock USD | `0xd02f5293799ef28e0105b55ce8c925384f83b4daea15f7f21519808bd9a0d344` | Success |
+| 99903133 | Deploy corrected Mock SGOV | `0x2fa794f7c2394b9386016582d17f193830548aee5743855c18d21eeb963de891` | Success |
+| 99903154 | Deploy corrected Mock SPY | `0x27e2bda663a7ae34588ba6231b531081f70c4725333c57dcd073ad942a8ffda3` | Success |
+| 99903163 | Deploy corrected Mock QQQ | `0xa4a27c7b7e2807ddafb1858e223a7c70962fb33afdeae50a199ba1d919e71dd9` | Success |
+| 99903173 | Deploy corrected Mock SOXX | `0x4b28683d84af2882e691421580879c6c514fe6e35d483a444b8d69345f6e8810` | Success |
+| 99903202 | Deploy corrected Mock SLV | `0x70fcc9ccc84195927f9c412b1ad903d00e10327e937516d575e4719c83463b54` | Success |
+| 99903214 | Deploy corrected ETFRewardVault | `0xe4e4bf77c5da71f28ec924741e317659735124d6a2a019408397e493fbea51b1` | Success |
+| 99903223 | Lock corrected reward-vault registry | `0xe505759160d36ea5d7e13547b3e0e4669e82024e54274aaca426c64d8ce07771` | Success |
+| 99903227 | Lock corrected mandate reward vault | `0x60a29a8df9e19d9b46ad36b938aaefea0afa451a5b27001fb0fc66e11220bcd8` | Success |
+| 99903234 | Deploy corrected DeskfolkRenderer | `0x7d866b693003c1d8b4580853e6bbd1c837a6b8dde1b114cd62e6a8fe69e9c3a3` | Success |
+| 99903238 | Lock corrected NFT renderer | `0x77781e48678300e7df4b29a698cf2cea7a208fcf358224a509a146ede2e97cf1` | Success |
+| 99903251 | Deploy corrected DeskStakingVault | `0xe1fe4c67ba12b656f4d5cfbe25be9bf50febdb5a2e05dd0a1bef7f412f90a17b` | Success |
+| 99903264 | Deploy corrected DeskAMM | `0xae1e4a16368999d434e568cb41a01bedc6edcf41b0893c4cfc32c599e658f348` | Success |
+| 99903288 | Deploy corrected DeskLoanVault | `0xfc0a0ba383e0192f5b762c1514cf82afcc049dec3ae92013f849bc3a4819426d` | Success |
+| 99903311 | Deploy corrected RevenueRouter | `0x0919a20e309684a301b6e4696b775b62f7c7cefcd9b75c4b0d9699c268d02008` | Success |
+| 99903332 | Deploy corrected MockSwapAdapter | `0xb8c78a92402bb493a6d051cdbe66d1496bf7fbb35cc0e82673e71fca1a73e378` | Success |
+| 99903351 | Authorize corrected staking custody | `0x6a38cd418ecda25b41bda08a0eb4d2f3c79700c481e1d7587f9ddba71517dede` | Success |
+| 99903360 | Authorize corrected AMM custody | `0xd4bafee8953346be9128121177958cf46e43339a42c322f75f4351a4bcaf7f4f` | Success |
+| 99903365 | Authorize corrected loan custody | `0x587f88ab1ac8d8e89840ca65848a0d2677aa0007615c3e1cf75d47ed9d67203f` | Success |
+| 99903380 | Authorize corrected AMM accrual transitions | `0xef8d3d3c95205e4c890d1281d4c6a0d1e0ca4619cde943ffd44954cf95cfac89` | Success |
+| 99903390 | Authorize corrected loan settlement | `0xbb2796ebb744e50e9f0302ccb04d087344a0a0754b5151c68d90243d114e4029` | Success |
+| 99903414 | Allow corrected mock swap adapter | `0x675f3d75aa615feeb1f59d94aa245b186a62950a182ca7ccfc9c95781e1b0d13` | Success |
+| 99903425 | Allow deployer as corrected test fee source | `0x318c4579b4ecd61a9f2d709595a2fa7ec3c07cd6b84c58c4b2e93a27d2f3df62` | Success |
+| 99903450 | Fund corrected AMM reserve | `0xcf8e052090b18bccf7781af1cb75d1934c1e9d71881611d472d4172e10c676a9` | Success |
+| 99903469 | Fund corrected loan reserve | `0x493fce16023c0816a268037f2a1e4f05705ecd2f0577c4fb23b6348c3b8b00a1` | Success |
+
+The public manual-flow state starts clean: no NFTs have been minted or activated in this suite.
+The canonical addresses are recorded in `docs/ADDRESSES.md` and the frontend environment template.
+
 All rows below were executed by `0x346827F28c5a824CFfBbdEaaed5282AFB8C75361` on Robinhood
 Chain testnet (`46630`) on 2026-08-12. Every receipt returned status `1`.
 
