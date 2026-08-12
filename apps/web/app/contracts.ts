@@ -58,4 +58,5 @@ export const loanAbi = [
   { type: "function", name: "borrow", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }, { name: "duration", type: "uint32" }], outputs: [] },
   { type: "function", name: "repay", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [] },
   { type: "function", name: "liquidate", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [] },
+  { type: "function", name: "interestDue", stateMutability: "view", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [{ name: "amount", type: "uint256" }] },
 ] as const;

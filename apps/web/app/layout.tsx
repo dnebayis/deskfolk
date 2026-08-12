@@ -6,8 +6,20 @@ import { Providers } from "./providers";
 import { SiteHeader } from "./ui";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://deskfolk.vercel.app"),
   title: "Deskfolk — Onchain Fund Managers",
   description: "4,444 pixel fund managers with tokenized ETF mandates on Robinhood Chain.",
+  applicationName: "Deskfolk",
+  icons: { icon: "/icon.svg" },
+  alternates: { canonical: "/home" },
+  openGraph: {
+    title: "Deskfolk — Onchain Fund Managers",
+    description: "4,444 pixel fund managers with tokenized ETF mandates on Robinhood Chain.",
+    url: "/home",
+    siteName: "Deskfolk",
+    type: "website",
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

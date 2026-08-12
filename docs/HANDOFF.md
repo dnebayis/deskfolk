@@ -11,6 +11,8 @@ changes.
 - Working branch: `main`
 - Network scope: Robinhood Chain testnet `46630` only; mainnet `4663` writes are forbidden.
 - Canonical frontend/deployment revision: `deskamm-r2`
+- Canonical public frontend: `https://deskfolk.vercel.app/home`; generated Vercel deployment URLs are
+  SSO-protected and must not be shared with wallet users.
 - Private RPC and deployer credentials are already in ignored local environment files. Never print,
   copy into Markdown, or commit them. The encrypted keystore under `.secrets/` is recovery material.
 
@@ -26,6 +28,19 @@ The frontend has `/home`, `/mint`, `/activate`, `/portfolio`, `/anvil`, and `/do
 RainbowKit, an off-white pixel aesthetic with night mode, onchain portrait previews and NFT shelves.
 Users select portraits; they are not asked to type token IDs. `REVEAL ART` is the permissionless
 post-mint seed finalization transaction, not an art-editing or payment step.
+
+Approval-dependent operations use one guided button. It sends the approval, waits for confirmation
+and automatically prompts the action. The wallet can still request two confirmations because there
+are two onchain transactions. Random finalization necessarily remains separate until a future block.
+Repayment uses an exact principal-plus-interest approval rather than `maxUint256`.
+
+The stable public URL currently triggers a malicious-site warning in the user's wallet. The URL is
+public and responds normally, and a GoPlus domain check returned `phishing_site: 0`; treat this only
+as evidence of a likely false positive, not as a security guarantee. Use the warning's own `Report an
+issue` action or the official MetaMask/Blockaid portal if MetaMask is the affected wallet:
+`https://blockaid-false-positive-portal.metamask.io/`. WalletConnect Verify can also surface threat
+states from its partner scanners, so identify the exact wallet before escalating elsewhere. Do not
+instruct users to bypass the warning as a permanent solution.
 
 ## Canonical testnet addresses
 
