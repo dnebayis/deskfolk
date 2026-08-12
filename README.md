@@ -24,6 +24,15 @@ Robinhood testnet uses chain ID `46630`. Testnet ETF contracts are mocks; no tes
 financial value. See [WHITEPAPER.md](WHITEPAPER.md) and [docs/TESTNET.md](docs/TESTNET.md).
 Canonical testnet addresses are maintained in [docs/ADDRESSES.md](docs/ADDRESSES.md).
 
+## Current testnet status
+
+The corrected `deskamm-r2` suite is deployed and all 17 contracts are source-verified. The manual
+tester owns Deskfolk #1 and #2 plus 100,000 testnet DESK; both portraits are still awaiting their
+permissionless `REVEAL ART` transaction and neither is activated. The frontend discovers positions
+from onchain transfer logs, renders their onchain previews, and uses portrait selection instead of
+typed token IDs. See [docs/PROGRESS.md](docs/PROGRESS.md) for remaining work and
+[docs/HANDOFF.md](docs/HANDOFF.md) for the continuation state.
+
 ## Safety
 
 This software is unaudited and not ready for mainnet. Tokenized securities introduce issuer,

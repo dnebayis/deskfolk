@@ -60,3 +60,6 @@
 - Expanded `/docs` into a complete operational guide with economics, lifecycle, custody, random-buy,
   liquidation, risk and all canonical/test-only contract addresses.
 - Funded the designated manual-test wallet with 100,000 testnet DESK and recorded the receipt.
+- Reconciled every operational Markdown document against live Robinhood testnet state at block
+  `99922374`, clarified which historical deployments are superseded, and added a self-contained
+  continuation handoff without committing RPC credentials.

@@ -45,10 +45,16 @@ The public manual-flow began from a clean state. The canonical addresses are rec
 
 ## Manual-test funding
 
+The live state was read again at block `99922374`: both manual-test NFTs remain unrevealed and
+inactive, the tester still holds 100,000 DESK, AMM inventory is empty, and no custody position or
+loan exists. This was a read-only verification and therefore has no transaction hash.
+
 | Block | Operation | Transaction hash | Result |
 | ---: | --- | --- | --- |
 | 99911653 | Manual wallet mints Deskfolk #1 and #2 | `0x38e012fc8a41478411564c25293c3a303665199616c7f1b1e8307ff0703ade55` | Success; both portraits await seed reveal |
 | 99914017 | Transfer 100,000 testnet DESK to `0xeDD27a2E9ac8358411FFD91Cb0F0947CA59fbdee` | `0xfe0f6f44f65b0a871a1c6584724de00d4394a5a54e4688b2ba5481fe9ad3436b` | Success; recipient balance 100,000 DESK |
+
+## First deployment and public flow (superseded)
 
 All rows below were executed by `0x346827F28c5a824CFfBbdEaaed5282AFB8C75361` on Robinhood
 Chain testnet (`46630`) on 2026-08-12. Every receipt returned status `1`.
@@ -189,7 +195,7 @@ discount and sampled random AMM inventory; the later alternate-wallet analysis s
 | 99749073 | Approve canonical repayment | `0x6b1a583776e1df538a5eb5887d2b7304a21a1d266f9cbd32e1aaeeffd963ecf5` | Success |
 | 99749090 | Repay canonical #2 loan | `0xaf05426824fd388714bb2362200e94b442b7f9bfeca0a2f37ad9d8a998ac1eb2` | Success |
 
-## Third deployment (canonical)
+## Third deployment (superseded)
 
 The second validation uncovered an alternate-wallet liquidation arbitrage. The canonical third
 deployment sends expired collateral through DeskAMM, restores the full 7,500 DESK principal,
@@ -227,7 +233,7 @@ awards 150 DESK to the keeper, and returns the remaining 6,750 DESK equity to th
 | 99750971 | Fund canonical AMM reserve | `0xc8ee14a1ead229b44ded0b95cdabe92145d82ed9b00df8f531115475717fd801` | Success |
 | 99750978 | Fund canonical loan reserve | `0x65d506e15da70e3a4e24a563d55d43ece46883d488df65a22649a47691fa29e9` | Success |
 
-## Canonical public flow
+## Third-deployment public flow (superseded)
 
 | Block | Operation | Transaction hash | Result |
 | ---: | --- | --- | --- |
@@ -256,7 +262,7 @@ awards 150 DESK to the keeper, and returns the remaining 6,750 DESK equity to th
 | 99752206 | Approve repayment | `0x833d9676fc1de0110100d482e42b8ac4bf855815610a6ea91d8d9488985d5364` | Success |
 | 99752230 | Repay #2 loan | `0x5f6b9008be0d34865ab088b4b278d995d792e9c0df3b92b9b68e3bed4562ddd6` | Success |
 
-## Security-hardened deployment (current canonical)
+## Security-hardened deployment (superseded)
 
 This deployment includes atomic ETF population snapshots, one-way AMM opening, prepaid delayed
 random purchases, delayed NFT seed finalization, received-balance reward accounting and custody-
@@ -297,7 +303,7 @@ no transaction. One self-send was used to confirm the RPC's real L1-inclusive ga
 | 99776495 | Fund AMM reserve | `0x14e2d4e6a667da85559b00cf9a7c2c2c4a93f8687e555c337361342fd57a3229` | Success |
 | 99776510 | Fund loan reserve | `0x682202eca30147954b3d296e652303d613e712c122681af97628d34594e11394` | Success |
 
-## Security-hardened public flow (current canonical)
+## Security-hardened public flow (superseded)
 
 The flow was deliberately split across two broadcasts so NFT art seeds were finalized only after
 their reveal block. Every receipt below has status `1`.

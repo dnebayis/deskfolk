@@ -1,5 +1,9 @@
 # Mainnet Checklist
 
+Current status: testnet-only. The canonical corrected suite has two unrevealed, inactive manual-test
+NFTs and has not yet completed the full public flow. Earlier completed flows were on superseded
+deployments.
+
 - [ ] Independent Solidity audit complete.
 - [ ] Legal review of token, NFT, revenue distribution, and target jurisdictions complete.
 - [ ] Canonical ETF addresses and contract-holding behavior verified.

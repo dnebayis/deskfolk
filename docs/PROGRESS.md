@@ -1,5 +1,7 @@
 # Progress
 
+Last reconciled with the canonical Robinhood testnet contracts at block `99922374` on 2026-08-12.
+
 - [x] Product and economic specification locked.
 - [x] Repository documentation foundation created.
 - [x] Testnet deployer funded and encrypted locally.
@@ -27,5 +29,8 @@
 - [x] Redeploy the locally corrected AMM suite to Robinhood testnet and refresh every public address.
 - [x] Add wallet/beneficial-owner NFT galleries, onchain previews and portrait-based action selection.
 - [x] Fund the manual-test wallet with 100,000 testnet DESK.
+- [x] Reconcile public documentation with the corrected deployment, live wallet state and gallery UX.
+- [ ] Reveal Deskfolk #1 and #2 through the public frontend.
+- [ ] Complete the corrected suite's mint-to-loan public manual flow and append every receipt.
 - [ ] Repeat time-gated operations on the public testnet after their real deadlines.
 - [ ] Mainnet readiness approved.

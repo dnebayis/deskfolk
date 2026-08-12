@@ -36,3 +36,19 @@ Desk AMM inventory has an independent portrait selector for specific purchases.
 
 Production RPC is configured only through `NEXT_PUBLIC_RPC_URL`. Provider-key URLs belong in the
 Vercel environment or ignored local files and must not be committed.
+
+## Deployment environment
+
+The frontend requires chain ID `46630`, revision marker `deskamm-r2`, a WalletConnect project ID,
+and the current DESK, NFT, beneficial-owner registry, mandate registry, reward vault, AMM, staking
+and loan addresses from `.env.example`. Vercel values must match `docs/ADDRESSES.md`; the application
+intentionally disables writes if the address set is incomplete or the revision marker differs.
+
+The gallery scans from NFT deployment block `99901674`. It discovers transfers in 2,000-block
+windows, then checks direct and beneficial ownership before showing a portrait. After mint or reveal,
+the calling page increments its refresh key so the shelf reloads without asking the user for an ID.
+
+Current manual-test acceptance state: wallet
+`0xeDD27a2E9ac8358411FFD91Cb0F0947CA59fbdee` owns #1 and #2. Until each seed is finalized, both cards
+must show a pending-art state; after reveal they must display the decoded onchain SVG and named
+traits. This is expected behavior, not a missing-image error.

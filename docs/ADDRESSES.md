@@ -34,6 +34,17 @@ Deployer: [`0x346827F28c5a824CFfBbdEaaed5282AFB8C75361`](https://explorer.testne
 All earlier testnet suites, including the prior `0x078B...65C3` DESK deployment, are superseded and
 retained only as test-history artifacts in `docs/DEPLOYMENT_LOG.md`.
 
+## Live manual-test state
+
+State verified at block `99922374` on 2026-08-12:
+
+- Manual tester: [`0xeDD27a2E9ac8358411FFD91Cb0F0947CA59fbdee`](https://explorer.testnet.chain.robinhood.com/address/0xeDD27a2E9ac8358411FFD91Cb0F0947CA59fbdee)
+- Deskfolk #1 and #2 are directly owned by the manual tester; both seeds remain pending.
+- Manual tester balance: 100,000 DESK; neither NFT is activated or in protocol custody.
+- DeskAMM reserve: 1,500,000 DESK, unopened, with zero inventory.
+- DeskLoanVault reserve: 500,000 DESK; there are no live loans.
+- Active mandate population: zero across SGOV, SPY, QQQ, SOXX and SLV.
+
 ## Robinhood Mainnet (4663)
 
 Mainnet deployment is not authorized.
