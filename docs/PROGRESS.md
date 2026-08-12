@@ -34,16 +34,18 @@ session then exercised the loan and mock-ETF flows via the deployer on fresh #3/
 - [x] Add wallet/beneficial-owner NFT galleries, onchain previews and portrait-based action selection.
 - [x] Fund the manual-test wallet with 100,000 testnet DESK.
 - [x] Reconcile public documentation with the corrected deployment, live wallet state and gallery UX.
-- [x] Reveal Deskfolk #1 and #2 through the public frontend (tester).
-- [x] Complete the corrected suite's mint-to-loan flow: activation, AMM round-trip and staking by the
-      tester on #1/#2; loan borrow→repay, an open loan, and mock ETF route→harvest→claim by the
-      deployer on #3/#4. Receipts appended to `docs/DEPLOYMENT_LOG.md`.
-- [ ] Repeat time-gated operations after their real deadlines: staking withdrawal 24h after the
-      tester calls `startWithdrawal` on #1; liquidate #3 after ~2026-08-22; rebalance #4 (and/or #2)
-      after 30 days.
+- [x] Replace separate approval/action controls with guided two-transaction buttons.
+- [x] Identify the wallet warning's protected preview URL and publish the stable production URL.
+- [x] Reveal Deskfolk #1 and #2 through the public frontend (tester, on r2).
+- [x] Complete the corrected suite's mint-to-loan flow on r2: activation, AMM round-trip and staking
+      by the tester on #1/#2; loan borrow→repay, an open loan, and mock ETF route→harvest→claim by
+      the deployer on #3/#4. Receipts in `docs/DEPLOYMENT_LOG.md`.
+- [ ] Repeat time-gated operations on r2 after their real deadlines: staking withdrawal 24h after
+      `startWithdrawal` on #1; liquidate #3 after ~2026-08-22; rebalance #4 (and/or #2) after 30 days.
 - [x] Simplify the AMM: remove the random-buy machinery, add an explicit buy-side market-open guard,
       surface reserve/buy-capacity in the UI, and correct the economic narrative (`deskamm-r3` code).
-- [ ] Deploy the `deskamm-r3` suite to Robinhood testnet and refresh addresses/revision.
+- [x] Deploy the `deskamm-r3` suite to Robinhood testnet, source-verify all 17 contracts, and refresh
+      addresses/revision.
 - [ ] Define DESK launch liquidity (DESK/WETH vs DESK/USDC) and the POL adapter interface before
       touching base price, loan principal or a POL revenue share.
 - [ ] Mainnet readiness approved.

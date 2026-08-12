@@ -84,3 +84,9 @@
 - Reconciled every operational Markdown document against live Robinhood testnet state at block
   `99922374`, clarified which historical deployments are superseded, and added a self-contained
   continuation handoff without committing RPC credentials.
+- Collapsed every approval-dependent frontend action into one guided button that confirms approval
+  and automatically advances to activation, rebalance, sell, buy, stake, borrow or repay.
+- Declared `https://deskfolk.vercel.app` as the canonical public application URL after identifying
+  that generated Vercel deployment URLs are SSO-protected and must not be shared with wallet users.
+- Replaced unlimited DESK loan-repayment approval with the exact principal-plus-interest amount read
+  from the selected live loan.

@@ -23,6 +23,10 @@ at a 360×800 viewport. Navigation, active states, transaction controls, canonic
 responsive layout rendered without browser-console errors. Evidence is stored under
 `output/playwright/`.
 
+After guided transactions were introduced, `/activate` and `/anvil` were rechecked at desktop and
+360×800 sizes. The combined action labels fit their layouts and the browser console remained clean;
+the matching `*-guided-*` screenshots are stored beside the earlier QA evidence.
+
 Wallet-owned Deskfolk are discovered from onchain ERC-721 transfer logs starting at the canonical
 deployment block. The reader resolves current owner plus beneficial owner so directly held, staked
 and loan-custodied positions appear in one portrait shelf. Metadata data URIs are decoded locally;
@@ -52,3 +56,30 @@ Current manual-test acceptance state: wallet
 `0xeDD27a2E9ac8358411FFD91Cb0F0947CA59fbdee` owns #1 and #2. Until each seed is finalized, both cards
 must show a pending-art state; after reveal they must display the decoded onchain SVG and named
 traits. This is expected behavior, not a missing-image error.
+
+## Guided transactions
+
+Approval-dependent actions are presented as one product action instead of separate approval and
+execution buttons. The button submits the approval, waits for its receipt, then automatically opens
+the wallet for the actual activation, rebalance, sell, random request, specific buy, stake, borrow or
+repay transaction. Its label reports `1/2` and `2/2` progress. These are still two onchain
+transactions and therefore normally require two wallet confirmations; the current immutable
+contracts do not expose permit-and-call entry points.
+
+Random purchase finalization remains separate because selection must use a future block after the
+paid request. Claim, withdrawal, liquidation, mint and art reveal need no token approval and remain
+single transactions.
+
+## Canonical public URL
+
+Use `https://deskfolk.vercel.app/home`, which serves the public production deployment directly. Do
+not share the generated `deskfolk-<deployment>-brokers3.vercel.app` URL: that deployment URL is
+protected by Vercel SSO and redirects to a login domain. The reported warning also occurs on the
+stable URL, so it is an external wallet/domain-classification false positive rather than a failed
+Deskfolk deployment. The root layout declares the stable origin as canonical application and Open
+Graph metadata. Report the classification through the affected wallet's warning details; for
+MetaMask/Blockaid the official false-positive portal is linked in the project handoff.
+
+Loan repayment approves only the selected loan's exact 7,500 DESK principal plus the immutable
+duration-based interest read from `interestDue(tokenId)`. No frontend action requests unlimited DESK
+approval.

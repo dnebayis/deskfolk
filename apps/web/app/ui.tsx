@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useAccount, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
+import { useAccount, usePublicClient, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
 import { deploymentReady } from "./contracts";
 
 const links = [
@@ -46,7 +46,7 @@ export function Page({ eyebrow, title, intro, children }: { eyebrow: string; tit
   return <main className="page"><section className="pageHead"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="intro">{intro}</p></section>{children}<footer>DESKFOLK · ROBINHOOD TESTNET 46630 · MAINNET NOT AUTHORIZED</footer></main>;
 }
 
-type Request = { address: `0x${string}`; abi: readonly unknown[]; functionName: string; args?: readonly unknown[]; value?: bigint };
+export type Request = { address: `0x${string}`; abi: readonly unknown[]; functionName: string; args?: readonly unknown[]; value?: bigint };
 export function TxButton({ label, request, enabled = true, onConfirmed }: { label: string; request: Request; enabled?: boolean; onConfirmed?: () => void }) {
   const { isConnected, chainId } = useAccount();
   const { data: hash, error, isPending, writeContract } = useWriteContract();
@@ -62,6 +62,54 @@ export function TxButton({ label, request, enabled = true, onConfirmed }: { labe
   const text = !deploymentReady ? "DEPLOYMENT PENDING" : error ? "TRY AGAIN" : receipt.isSuccess ? "CONFIRMED" : receipt.isLoading ? "CONFIRMING" : isPending ? "CHECK WALLET" : label;
   const message = error?.message.split("\n")[0].replace("An unknown RPC error occurred.", "The transaction was rejected or failed.");
   return <span className="txControl"><button className="action" disabled={disabled} onClick={() => writeContract(request as never)}>{text}</button>{message && <small title={error?.message}>{message}</small>}</span>;
+}
+
+export function TxSequenceButton({ label, requests, enabled = true, onConfirmed }: { label: string; requests: readonly Request[]; enabled?: boolean; onConfirmed?: () => void }) {
+  const { isConnected, chainId } = useAccount();
+  const client = usePublicClient();
+  const { writeContractAsync } = useWriteContract();
+  const [running, setRunning] = useState(false);
+  const [step, setStep] = useState(0);
+  const [status, setStatus] = useState<"idle" | "wallet" | "confirming" | "confirmed" | "error">("idle");
+  const [message, setMessage] = useState<string>();
+  const disabled = !enabled || !deploymentReady || !isConnected || chainId !== 46_630 || !client || running;
+  const text = !deploymentReady
+    ? "DEPLOYMENT PENDING"
+    : status === "error"
+      ? "TRY AGAIN"
+      : status === "confirmed"
+        ? "CONFIRMED"
+        : status === "wallet"
+          ? `${step + 1}/${requests.length} · CHECK WALLET`
+          : status === "confirming"
+            ? `${step + 1}/${requests.length} · CONFIRMING`
+            : label;
+
+  async function run() {
+    if (!client || running) return;
+    setRunning(true);
+    setMessage(undefined);
+    try {
+      for (let index = 0; index < requests.length; index++) {
+        setStep(index);
+        setStatus("wallet");
+        const hash = await writeContractAsync(requests[index] as never);
+        setStatus("confirming");
+        const receipt = await client.waitForTransactionReceipt({ hash });
+        if (receipt.status !== "success") throw new Error(`Transaction ${index + 1} reverted.`);
+      }
+      setStatus("confirmed");
+      onConfirmed?.();
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : "The transaction was rejected or failed.";
+      setMessage(detail.split("\n")[0].replace("An unknown RPC error occurred.", "The transaction was rejected or failed."));
+      setStatus("error");
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  return <span className="txControl"><button className="action" disabled={disabled} onClick={run}>{text}</button>{message && <small title={message}>{message}</small>}</span>;
 }
 
 export function TokenField({ value, onChange }: { value: string; onChange: (value: string) => void }) {

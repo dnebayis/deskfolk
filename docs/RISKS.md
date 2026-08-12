@@ -16,3 +16,10 @@ The current testnet has validated contracts and local/fork invariants, but the c
 suite has not yet completed its full public economic flow or its real-clock 24-hour, term-plus-grace
 and 30-day boundaries. Earlier successful flows belong to superseded deployments and are evidence,
 not a substitute for the remaining canonical-suite checks.
+
+Generated Vercel deployment URLs may be access-protected even when the stable production alias is
+public. Only `https://deskfolk.vercel.app/home` should be treated as the public application URL. The
+reported malicious-site warning occurs on that stable URL despite a direct successful response and
+no GoPlus phishing classification, so wallet-vendor false-positive review is required. This evidence
+does not prove the application safe by itself; users should not be told to bypass the warning while
+the classification remains unresolved.
