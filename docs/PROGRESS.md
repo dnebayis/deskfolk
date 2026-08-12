@@ -1,6 +1,10 @@
 # Progress
 
-Last reconciled with the canonical Robinhood testnet contracts at block `99922374` on 2026-08-12.
+Last reconciled with the canonical Robinhood testnet contracts at block `99939405` on 2026-08-12.
+The manual tester already ran reveal ×2, activate ×2, an AMM sell + specific buy, staking and a
+staking-reward claim on #1/#2 (superseding the earlier "pristine" snapshot). This continuation
+session then exercised the loan and mock-ETF flows via the deployer on fresh #3/#4. See
+`docs/ANALYSIS_QA.md` for the objective economic/logic review.
 
 - [x] Product and economic specification locked.
 - [x] Repository documentation foundation created.
@@ -30,7 +34,16 @@ Last reconciled with the canonical Robinhood testnet contracts at block `9992237
 - [x] Add wallet/beneficial-owner NFT galleries, onchain previews and portrait-based action selection.
 - [x] Fund the manual-test wallet with 100,000 testnet DESK.
 - [x] Reconcile public documentation with the corrected deployment, live wallet state and gallery UX.
-- [ ] Reveal Deskfolk #1 and #2 through the public frontend.
-- [ ] Complete the corrected suite's mint-to-loan public manual flow and append every receipt.
-- [ ] Repeat time-gated operations on the public testnet after their real deadlines.
+- [x] Reveal Deskfolk #1 and #2 through the public frontend (tester).
+- [x] Complete the corrected suite's mint-to-loan flow: activation, AMM round-trip and staking by the
+      tester on #1/#2; loan borrow→repay, an open loan, and mock ETF route→harvest→claim by the
+      deployer on #3/#4. Receipts appended to `docs/DEPLOYMENT_LOG.md`.
+- [ ] Repeat time-gated operations after their real deadlines: staking withdrawal 24h after the
+      tester calls `startWithdrawal` on #1; liquidate #3 after ~2026-08-22; rebalance #4 (and/or #2)
+      after 30 days.
+- [x] Simplify the AMM: remove the random-buy machinery, add an explicit buy-side market-open guard,
+      surface reserve/buy-capacity in the UI, and correct the economic narrative (`deskamm-r3` code).
+- [ ] Deploy the `deskamm-r3` suite to Robinhood testnet and refresh addresses/revision.
+- [ ] Define DESK launch liquidity (DESK/WETH vs DESK/USDC) and the POL adapter interface before
+      touching base price, loan principal or a POL revenue share.
 - [ ] Mainnet readiness approved.

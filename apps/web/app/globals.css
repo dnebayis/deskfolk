@@ -224,6 +224,14 @@ input {
 .ruleRows span {
   color: var(--muted);
 }
+.ruleRows p.noteRow {
+  grid-template-columns: 1fr;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  border-bottom: none;
+  padding: 12px 0 0;
+}
 .workArea {
   max-width: 920px;
   padding: 60px 0 100px;

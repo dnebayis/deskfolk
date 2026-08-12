@@ -55,14 +55,15 @@ operations; lane-allocation dust is assigned to the final active lane so every i
 
 ## NFT liquidity
 
-DeskAMM uses an external DESK token and accepts active Deskfolk only. Its base ratio is 15,000
-DESK. Sells charge 4%; random buys charge 4%; specific buys charge 8%. A random buyer commits
-payment before future-block selection and public finalization; specific purchases remain immediate. Inventory stops ETF
-accrual, eliminating hidden reward differences. Staking receives 70% of market fees whenever a
-staker exists; otherwise that share remains in the market reserve. Loans offer 7,500 DESK for 7,
-14, or 30 days at 15% APR with a 3-day grace period. After grace, collateral is sold into DeskAMM
-for 14,400 DESK net: the reserve recovers the full 7,500 principal, the keeper receives 150 DESK,
-and the remaining 6,750 DESK equity is returned to the borrower.
+DeskAMM uses an external DESK token and accepts active Deskfolk only. It is a reserve-limited
+secondary market for the NFT, not a guaranteed price and not a refund of the activation burn. Its
+base ratio is 15,000 DESK. Sells charge 4%; buys charge 8%. Buyers pick a portrait directly from
+inventory; the earlier random-draw path was removed in `deskamm-r3`. Inventory stops ETF accrual,
+eliminating hidden reward differences. Staking receives 70% of market fees whenever a staker exists;
+otherwise that share remains in the market reserve. Loans offer 7,500 DESK for 7, 14, or 30 days at
+15% APR with a 3-day grace period. After grace, default is effectively a forced, discounted sale:
+collateral is sold into DeskAMM for 14,400 DESK net — the reserve recovers the full 7,500 principal,
+the keeper receives 150 DESK, and the remaining 6,750 DESK equity is returned to the borrower.
 
 ## Art and metadata
 

@@ -10,49 +10,44 @@ keystore under `.secrets/`; at the user's direction its key is also exported to 
 `.env` for non-interactive testnet deployment. Neither the key, keystore password nor `.secrets/`
 may be printed, shared or committed.
 
-## Current deployment
+## Current deployment (`deskamm-r3`)
 
-> **Current and source-verified.** This suite reserves inventory for paid random requests and
-> calculates fee shares from the full random-buy fee. The canonical addresses are in
-> `docs/ADDRESSES.md`.
+> **Current suite.** The random-buy path is removed and buys carry an explicit market-open guard;
+> economics are unchanged. Canonical addresses are in `docs/ADDRESSES.md`. All 17 contracts are
+> source-verified on the testnet explorer.
 
-The mock-backed suite was deployed on 2026-08-12 from
-`0x346827F28c5a824CFfBbdEaaed5282AFB8C75361`. All 29 deployment and setup receipts succeeded.
-Contract addresses and transaction-level records are in `docs/ADDRESSES.md` and
-`docs/DEPLOYMENT_LOG.md`. The current 2026-08-12 suite contains the corrected DeskAMM inventory and
-fee accounting; all 17 deployed contracts are source-verified on the testnet explorer.
+The `deskamm-r3` suite was deployed on 2026-08-12 from
+`0x346827F28c5a824CFfBbdEaaed5282AFB8C75361`. All 29 deployment and setup receipts succeeded
+(blocks `99950753`–`99951024`). It starts clean: 0 NFTs, market closed, 1,500,000 DESK AMM reserve
+and 500,000 DESK loan reserve, modules wired and the deployer allowlisted as fee source. Users
+re-mint on this suite through the frontend.
 
-The corrected suite started with no minted NFTs. The manual tester wallet minted #1 and #2 and was
-funded with 100,000 testnet DESK. Both portraits currently await their permissionless art reveal.
-The prior suites completed mint, future-block art reveal, activation, mock revenue routing, mock ETF
-harvest/claim, AMM round-trip, staking and loan repayment; those historical hashes remain in
-`docs/DEPLOYMENT_LOG.md` and are explicitly marked superseded.
+The earlier `deskamm-r2` suite already completed the full economic loop — reveal, activation, AMM
+sell/buy, staking + claim, loan borrow→repay, an open loan, and mock ETF route→harvest→claim — with
+manual #1–#4 positions left open for the real-clock checks. Those hashes and positions remain in
+`docs/DEPLOYMENT_LOG.md` and `docs/ADDRESSES.md`, explicitly marked **superseded**.
 
 ## Live state snapshot
 
-Read directly from the canonical contracts at block `99922374` on 2026-08-12:
-
-- NFT supply: 2; Deskfolk #1 and #2 belong to the manual tester wallet.
-- Both seeds are pending, so the frontend correctly shows `ART PENDING` and `REVEAL ART`.
-- DESK supply: 1,000,000,000; the tester holds 100,000 DESK and neither portrait is active.
-- AMM reserve: 1,500,000 DESK; it has not opened and inventory is empty.
-- Loan reserve: 500,000 DESK; neither portrait is in custody and there are no live loans.
-- Every ETF lane population and `totalAccruing` are zero.
+`deskamm-r3` is pristine (verified at deploy blocks `99950753`–`99951024`, 2026-08-12): NFT supply 0,
+market closed, no positions or loans, reserves at their opening amounts. The prior r2 four-NFT
+manual state is retained as history in `docs/ADDRESSES.md`.
 
 ## Next public flow
 
-The next manual actions are deliberately user-driven through the frontend:
+The full economic loop was already proven on r2. On `deskamm-r3` the next actions are user-driven
+through the frontend (mint → reveal → activate → market/staking/loan), plus the real-clock checks
+that remain open **on r2**:
 
-1. Reveal both portraits. Reveal is permissionless and costs only testnet gas; it does not burn DESK.
-2. Activate one or both portraits after approving the 22,500 DESK burn per NFT.
-3. Use the deployer-side mock revenue/adapter setup to exercise ETF purchase and holder claim.
-4. Exercise AMM sell/buy, staking and a repayable loan with the selected portraits.
-5. Leave dedicated positions open for the real-clock 24-hour withdrawal, term-plus-grace
-   liquidation, and 30-day rebalance checks.
+1. **Staking withdrawal (24h):** the tester calls `startWithdrawal(1)` from the frontend, then
+   `withdraw(1)` after 24 hours. `#1` also has 150 SGOV + ~67.6 DESK claimable first.
+2. **Overdue liquidation (term + 3-day grace):** `liquidate(3)` becomes callable ~2026-08-22. Any
+   wallet can call it; it routes the collateral through DeskAMM and returns equity.
+3. **Rebalance (30 days):** `rebalance(4, …)` (deployer) and/or `rebalance(2, …)` (tester) become
+   callable ~2026-09-11 after burning 5,625 DESK.
 
-The new suite still needs its public manual flow and real-clock checks: staking withdrawal after 24
-hours, overdue liquidation after the selected term plus three-day grace, and rebalance after 30
-days. Local and time-advanced fork tests already cover those boundaries.
+Local and time-advanced fork tests already cover these boundaries; the above are the live-clock
+confirmations.
 
 The private provider URL and deployer key exist only in ignored local environment files. The tracked
 `.env.example` intentionally contains the public RPC and no secret. Browser-side

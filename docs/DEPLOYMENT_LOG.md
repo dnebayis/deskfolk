@@ -1,5 +1,99 @@
 # Deployment Log
 
+## `deskamm-r3` deployment (current canonical suite)
+
+Deployed by `0x346827F28c5a824CFfBbdEaaed5282AFB8C75361` on Robinhood Chain testnet (`46630`) on
+2026-08-12. This suite removes the DeskAMM random-buy path and adds the buy-side market-open guard;
+economics (base price, principal, fee splits) are unchanged. All 29 receipts returned status `1`;
+the suite starts clean (0 NFTs, 1,500,000 DESK AMM reserve, 500,000 DESK loan reserve). Full receipt
+data is in `broadcast/DeployTestnet.s.sol/46630/run-latest.json`. All 17 contracts are
+source-verified on the Robinhood testnet Blockscout explorer (verified 2026-08-12).
+
+| Block | Operation | Transaction hash |
+| ---: | --- | --- |
+| 99950753 | Deploy DESKToken | `0x8fb66d5453e5e908ec4457cf80fdb3a39737e01bcec28bdb072372476e87307f` |
+| 99950763 | Deploy DeskfolkNFT | `0x109b550a77bcc2b3c9b0b6332d188adac82a6967735a5bab96cad8dea22c6490` |
+| 99950777 | Deploy BeneficialOwnerRegistry | `0x50364c32ad97d0f600ece1dbe2185a2f6ddf127412307201ac52ce2ca4218cbb` |
+| 99950785 | Deploy MandateRegistry | `0xa3ea1cdeb88b5838371ba1ba2a4cb37857eda6c773f98f4da1dfedf6afcb1767` |
+| 99950793 | Deploy Mock USD | `0x1fb879cae050373098afbc9d95dde3843781f0d3437531502479c2cec303bc66` |
+| 99950806 | Deploy Mock SGOV | `0xd998c1d7bd4028f325d59a5c8f7b7a436a3b9e164888eaf7b6d07a0aaf7c311f` |
+| 99950810 | Deploy Mock SPY | `0x73ac098f8cde915af52a6631b85a1ed9e141026fd4271ecebd62fdb52649e543` |
+| 99950815 | Deploy Mock QQQ | `0x533e81dfd4b66994c5164a3f376d21d4a322604ac308d6e37efc9958be9ddfae` |
+| 99950829 | Deploy Mock SOXX | `0x549805d6694e1083a837150017acc2d45397a6c5e81b75ba9e05fb22a9a157ca` |
+| 99950840 | Deploy Mock SLV | `0x9569d1cdda8c12f90dc70edf9ffeb672c1d92ffb636b46388c810fa624d4d526` |
+| 99950848 | Deploy ETFRewardVault | `0xa28b40b19e2c9587f748e71567e7dab3f574c0be358f41e8f52cf02451a27ae3` |
+| 99950858 | Lock reward-vault registry | `0xfc545a324a384c1f2609b2a6a5be69cbf3d407ca26ac8c5e26d49ac0b7e3667b` |
+| 99950867 | Lock mandate reward vault | `0x9cb53332db02368c757687341bb16a08d85c95bc298394ab8e0448261272e837` |
+| 99950879 | Deploy DeskfolkRenderer | `0x8320bff35048713f36e8eec4661f803adc79983030bf99dfa03d9e0ccb0d4764` |
+| 99950889 | Lock NFT renderer | `0xee614a59f320af589ebd59496b5eb639a979d87d6f64badefc83f47a9add178f` |
+| 99950902 | Deploy DeskStakingVault | `0x26aea3c103e7a822bc279054be21f204400e89a0b7bd3607bcdd0c97fc1b9531` |
+| 99950914 | Deploy DeskAMM | `0x5814e795d10ff5b6eee0e7f70d0dea9b933934b0e738d4e86988c8dbb3f7677f` |
+| 99950924 | Deploy DeskLoanVault | `0x6744fddee23cf84b458607b1b1d887a2c95a7963fea70a28cfafa50527ea5ae7` |
+| 99950934 | Deploy RevenueRouter | `0x072e32f8bb2eaf4e16fa1b73f9ce3979936cf41a6d0fa5cc8e2f607b382443cc` |
+| 99950938 | Deploy MockSwapAdapter | `0x9fc807184be260e55db5e0ad99285abcc1f7a66fa14e943fe6ce958f2443b6de` |
+| 99950944 | Authorize staking custody | `0x79067b2988ef861a2f87de9b1a2ce5d9ac50c9bc8f1d625cbb11276f1b6d15a2` |
+| 99950955 | Authorize AMM custody | `0x29993746c2cf7bed0d742d4ecdba65867f480bc009a549a961ae854bafddf5ea` |
+| 99950960 | Authorize loan custody | `0x82ee8908268db5b157cd500b0f983864146f2153253780ac426ba6d8926770f6` |
+| 99950972 | Authorize AMM mandate module | `0x99d82d8f0cd35e7aad44a824809c9220ba21207d0a418b2bea81fc88c4805d9e` |
+| 99950980 | Authorize loan mandate module | `0xd79e0ea891fbf074c52bb37531355f0621a8fb75939cf1b2225ceb97d23648d0` |
+| 99950993 | Allow mock swap adapter | `0xe7702bf5f38e89720c82745d3fa84b5847038fd008db83cac284fb0edfd5a052` |
+| 99951002 | Allow deployer as fee source | `0xef5f852aeca326c7aae73771f80aa93a2b133e6d48b0c7129e6309196da35b53` |
+| 99951011 | Fund AMM reserve (1,500,000 DESK) | `0xf844a47c08971c4845197f6df8a6425c2acaeefa2aebb080c3fe97a16c91804c` |
+| 99951024 | Fund loan reserve (500,000 DESK) | `0xe56ea8ad6e0d45889a94933712054fb410c1d9fed5e02c71286f0bf8b50a620c` |
+
+Canonical addresses are in `docs/ADDRESSES.md`. The r2 suite and the manual #1–#4 exercise below
+are superseded by this deployment.
+
+## Deployer loan + ETF exercise (2026-08-12, continuation session) — on superseded r2
+
+Because the manual-tester key (`0xeDD27a2E9ac8358411FFD91Cb0F0947CA59fbdee`) is not available to
+this session, the loan and mock-ETF flows were exercised by the deployer
+(`0x346827F28c5a824CFfBbdEaaed5282AFB8C75361`) on fresh Deskfolk #3 and #4 so the tester's #1/#2
+positions stay untouched for the real-clock checks. Robinhood Chain testnet (`46630`); every receipt
+returned status `1`. Block numbers are the L2 sequence reported by `eth_blockNumber`; the EVM
+`block.number` opcode on this chain returns the L1 height (~11.47M), which is why post-mint reveal
+waits on L1 progression.
+
+Manual-tester's own reveal ×2, activate ×2, AMM sell + specific buy, stake and staking-claim
+transactions were submitted by the user and are intentionally not re-listed here.
+
+| Block (L2) | Operation | Transaction hash | Result |
+| ---: | --- | --- | --- |
+| 99936361 | Deployer mints Deskfolk #3 and #4 | `0x88289ee02bc555b82abbb71928ae4907fdca84d8d8c3cf2fb9ec98f8a0df6ea1` | Success |
+| 99936697 | Finalize seed #3 (reveal) | `0xbddf82854277eb94315f2588e3557b43e64de8ecd989604639363cb714df30f6` | Success |
+| 99936888 | Finalize seed #4 (reveal) | `0x827d900d71ff82d175ddacc8284c380c79d1ccada48581b843e8ef04b666cb9b` | Success |
+| 99936902 | Approve MandateRegistry for 45,000 DESK | `0x622e21d01b2ebd418c571067838f435a9c2f24b31c16dbb1e68baa7d3aa13f89` | Success |
+| 99936914 | Activate #3 → mandate 2 (QQQ) | `0x86bd9b45cad92f307c7c1abfbe3a120d62932fc7948102e1afe498dfc7e127cc` | Success |
+| 99936934 | Activate #4 → mandate 3 (SOXX) | `0x5dad6f2fbf5f609e064c71e98a88b52f49bd7d1c8cedd9a3062237a8e1d7ae85` | Success |
+| 99937117 | Approve loan vault as NFT operator | `0x5b76bb390cf9f71f5f6d1ba6a37f61a7d765e6cc918bf397f1a33946b016494d` | Success |
+| 99937138 | Borrow against #4 (7-day term) | `0x033f05e682f931b8e211526f078b5e9c508b495c2a3809351d8f25b302b9da6d` | Success |
+| 99937346 | Approve DESK for loan repayment | `0x1928d8469f7d8846b477f2f57926d2a5cc8e9bcefc9c2405c3424c4549add103` | Success |
+| 99937365 | Repay #4 loan (full cycle) | `0xa135c21df2fb4617af30c62ce9f045b4a29ed389065b02b2ae9e7df0a2d390a4` | Success |
+| 99937375 | Borrow against #3 (7-day term, left open) | `0x70c8e11080addc9a28b9d5169b86214cddd6502da9be8f62e8c842b9593fbde1` | Success |
+| 99938410 | Mint 1,000 mock USD to deployer | `0xfffaa06444ee9e301133f27d79d788904b9dc46f2f4aa142ec662fdf3c999711` | Success |
+| 99938434 | Approve RevenueRouter for 1,000 USD | `0xa5d787dd917405dcc4069c2165df16b9b9d138bbd7b003ec57dae9f13c76f4e2` | Success |
+| 99938453 | Route 1,000 USD (600 to ETF lanes) | `0x1b79f06107f8dc6b35f82d07e4146b5e57c516a8444e63b1dbcd04277552b275` | Success |
+| 99938471 | Seed adapter with SGOV inventory | `0x60ccbab2d30a85615addb89becc89ddcee582f644e02c3c87fdc54c682a5b8f0` | Success |
+| 99938499 | Seed adapter with SPY inventory | `0xcf080f7ffcf08bb779732ad681f1ed27ca149da779d479b2450de18488507bfd` | Success |
+| 99938514 | Seed adapter with QQQ inventory | `0x0dfcbdd8d1a6ad61f4542ed2f3ad06619a55662cbfc112f8e1ad7bf51ddfa3fa` | Success |
+| 99938545 | Seed adapter with SOXX inventory | `0x31dece0f8c08e26ec8c52dd7c404977871f23f424e25c97c61324b9dcf0c8505` | Success |
+| 99938561 | Set adapter rate QUOTE→SGOV | `0xfa1e91b64dda91dc9df7bab8173b3110bdfa9685bf875ae9ef63756649395115` | Success |
+| 99938592 | Set adapter rate QUOTE→SPY | `0xb23ef9f7985592e8a3dc28ef222771b3ec7b21606c27e9b1a313f9ef167240d8` | Success |
+| 99938609 | Set adapter rate QUOTE→QQQ | `0x235eda0711af5ff30b4e57ba8016ddb928907861175c3421618f17cdc8ded2cb` | Success |
+| 99938615 | Set adapter rate QUOTE→SOXX | `0xd7a37cc4fd470315a5c0a8a1506062394ba65c984e5912f19be524ac6a1f56cc` | Success |
+| 99938620 | harvestAll across lanes 0–3 (150 asset each) | `0x8db7e2c53fe431815d1c57940b4dc29e8a44fe3600c74311789418825c80a7b9` | Success |
+| 99938841 | Claim #3 ETF reward (150 QQQ) | `0xf180c347179a213eca461b7689de4b1bca62287cae510cd158983ee8f863ff7a` | Success |
+| 99938856 | Claim #4 ETF reward (150 SOXX) | `0x5ae1f655eb41a0632447ef574d5d91da7dad31b786bc377dc2f3970f5620ed60` | Success |
+
+Resulting positions left open for real-clock checks:
+
+- **#3** — open 7-day loan held by the loan vault; due `1787126981` (~2026-08-19), liquidatable after
+  the 3-day grace (~2026-08-22).
+- **#4** — active, deployer-held, free; eligible for the 30-day rebalance (~2026-09-11).
+- **#1** — staked by the tester; `startWithdrawal` not yet called (tester-only). Holds 150 SGOV and
+  ~67.6 DESK unclaimed rewards.
+- **#2** — active, tester-held; eligible for the 30-day rebalance. Holds 150 SPY unclaimed.
+
 ## Corrected AMM deployment (current canonical suite)
 
 The locally corrected suite was redeployed by

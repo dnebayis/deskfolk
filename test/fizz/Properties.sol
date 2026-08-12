@@ -155,24 +155,6 @@ abstract contract Properties is PropertiesAsserts, Snapshots {
         }
     }
 
-    /// @notice GL-09: Random requests, inventory backing and fixed payments reconcile.
-    function property_randomRequestsBacked() public {
-        uint256 liveRequests;
-        for (uint256 i; i < actors.length; ++i) {
-            (uint64 selectionBlock,, uint128 paid) = amm.randomRequests(actors[i]);
-            if (selectionBlock != 0) {
-                ++liveRequests;
-                eq(
-                    uint256(paid),
-                    amm.BASE_PRICE() + amm.RANDOM_BUY_FEE(),
-                    "GL-09: wrong escrowed random payment"
-                );
-            }
-        }
-        eq(liveRequests, amm.outstandingRandomRequests(), "GL-09: request count mismatch");
-        lte(liveRequests, amm.inventoryLength(), "GL-09: requests exceed inventory");
-    }
-
     /// @notice GL-10: Every active token reward debt is bounded by its lane index.
     function property_rewardDebtBounded() public {
         uint256 supply = nft.totalSupply();
@@ -378,88 +360,16 @@ abstract contract Properties is PropertiesAsserts, Snapshots {
         eq(mandates.totalAccruing() + 1, accruingBefore, "SP-05: accruing total not suspended");
     }
 
-    /// @notice SP-06: Random request escrows the fixed payment and records a future-block commitment.
-    function property_randomRequestTransition(
-        bytes32 commitment,
-        uint256 actorDeskBefore,
-        uint256 ammDeskBefore,
-        uint256 inventoryBefore,
-        uint256 outstandingBefore
-    ) internal {
-        uint256 paid = amm.BASE_PRICE() + amm.RANDOM_BUY_FEE();
-        (uint64 selectionBlock, bytes32 actualCommitment, uint128 recordedPaid) =
-            amm.randomRequests(actor);
-        eq(desk.balanceOf(actor) + paid, actorDeskBefore, "SP-06: wrong request payment");
-        eq(desk.balanceOf(address(amm)), ammDeskBefore + paid, "SP-06: payment not escrowed");
-        eq(amm.inventoryLength(), inventoryBefore, "SP-06: request changed inventory");
-        eq(amm.outstandingRandomRequests(), outstandingBefore + 1, "SP-06: request count wrong");
-        eq(selectionBlock, block.number + 1, "SP-06: selection block not in future");
-        eq(uint256(actualCommitment), uint256(commitment), "SP-06: commitment changed");
-        eq(uint256(recordedPaid), paid, "SP-06: wrong recorded payment");
-    }
-
-    /// @notice SP-07: Random finalization delivers one NFT and distributes the gross fee exactly.
-    function property_randomFinalizeTransition(
-        address buyer,
-        uint256 tokenId,
-        uint256 inventoryBefore,
-        uint256 outstandingBefore,
-        uint256 finalizerDeskBefore,
-        uint256 stakingDeskBefore,
-        uint256 creatorDeskBefore,
-        uint8 lane,
-        uint256 laneCountBefore,
-        uint256 accruingBefore
-    ) internal {
-        eq(amm.inventoryLength() + 1, inventoryBefore, "SP-07: inventory not consumed");
-        eq(
-            amm.outstandingRandomRequests() + 1,
-            outstandingBefore,
-            "SP-07: request count not consumed"
-        );
-        (uint64 selectionBlock,, uint128 paid) = amm.randomRequests(buyer);
-        eq(selectionBlock, 0, "SP-07: request not deleted");
-        eq(uint256(paid), 0, "SP-07: request payment not cleared");
-        eq(
-            uint256(uint160(nft.ownerOf(tokenId))),
-            uint256(uint160(buyer)),
-            "SP-07: NFT not delivered to buyer"
-        );
-        eq(uint256(uint160(ownership.custodianOf(tokenId))), 0, "SP-07: custody not cleared");
-        (,, bool active, bool suspended) = mandates.positions(tokenId);
-        t(active && !suspended, "SP-07: finalized NFT did not resume");
-        eq(mandates.activeCount(lane), laneCountBefore + 1, "SP-07: lane count not resumed");
-        eq(mandates.totalAccruing(), accruingBefore + 1, "SP-07: accruing total not resumed");
-        eq(
-            desk.balanceOf(actor),
-            finalizerDeskBefore + amm.FINALIZER_REWARD(),
-            "SP-07: wrong finalizer reward"
-        );
-        eq(
-            desk.balanceOf(address(staking)),
-            stakingDeskBefore + amm.RANDOM_BUY_FEE() * 70 / 100,
-            "SP-07: wrong staking fee"
-        );
-        eq(
-            desk.balanceOf(amm.creator()),
-            creatorDeskBefore + amm.RANDOM_BUY_FEE() * 10 / 100,
-            "SP-07: wrong creator fee"
-        );
-    }
-
-    /// @notice SP-08: Specific purchase consumes only surplus inventory and resumes the purchased NFT.
+    /// @notice SP-08: Specific purchase consumes inventory and resumes the purchased NFT.
     function property_specificBuyTransition(
         uint256 tokenId,
         uint256 inventoryBefore,
-        uint256 outstandingBefore,
         uint256 actorDeskBefore,
         uint8 lane,
         uint256 laneCountBefore,
         uint256 accruingBefore
     ) internal {
-        gt(inventoryBefore, outstandingBefore, "SP-08: purchase consumed reserved inventory");
         eq(amm.inventoryLength() + 1, inventoryBefore, "SP-08: inventory delta wrong");
-        eq(amm.outstandingRandomRequests(), outstandingBefore, "SP-08: random commitments changed");
         t(
             !_isInAMMInventory(tokenId, amm.inventoryLength()),
             "SP-08: purchased token remains in inventory"

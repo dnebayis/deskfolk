@@ -291,58 +291,32 @@ contract DeskfolkSystemTest is Test {
         assertEq(amm.inventoryLength(), 2);
     }
 
-    function testRandomBuyCommitsPaymentBeforeFutureBlockSelection() public {
-        uint256 first = _mintAndActivate(alice, 0);
-        uint256 second = _mintAndActivate(bob, 1);
-        vm.startPrank(alice);
-        nft.approve(address(amm), first);
-        amm.sellNFT(first, 14_400 ether);
-        vm.stopPrank();
-        vm.startPrank(bob);
-        nft.approve(address(amm), second);
-        amm.sellNFT(second, 14_400 ether);
-        vm.stopPrank();
-
-        bytes32 commitment = keccak256("deskfolk-random-commitment");
-        vm.startPrank(creator);
-        desk.approve(address(amm), 15_600 ether);
-        amm.requestRandomNFT(commitment, 15_600 ether);
-        vm.stopPrank();
-        (uint64 selectionBlock,,) = amm.randomRequests(creator);
-        vm.roll(uint256(selectionBlock) + 1);
-        uint256 stakingBefore = desk.balanceOf(address(staking));
-        uint256 creatorBefore = desk.balanceOf(creator);
-        vm.prank(liquidator);
-        uint256 bought = amm.finalizeRandomNFT(creator);
-        assertEq(nft.ownerOf(bought), creator);
-        assertEq(desk.balanceOf(liquidator), 10 ether);
-        assertEq(desk.balanceOf(address(staking)) - stakingBefore, 420 ether);
-        assertEq(desk.balanceOf(creator) - creatorBefore, 60 ether);
-        assertEq(amm.outstandingRandomRequests(), 0);
-    }
-
-    function testSpecificBuyCannotConsumeInventoryReservedForRandomRequest() public {
+    function testSpecificBuyRequiresOpenMarketAndDistributesFee() public {
         uint256 tokenId = _mintAndActivate(alice, 0);
+
+        // The market is closed until a qualifying sell funds inventory, so buys revert first.
+        vm.startPrank(bob);
+        desk.approve(address(amm), type(uint256).max);
+        vm.expectRevert(DeskAMM.MarketClosed.selector);
+        amm.buySpecificNFT(tokenId, 16_200 ether);
+        vm.stopPrank();
+
         vm.startPrank(alice);
         nft.approve(address(amm), tokenId);
         amm.sellNFT(tokenId, 14_400 ether);
         vm.stopPrank();
+        assertTrue(amm.isOpen());
 
-        vm.startPrank(creator);
-        desk.approve(address(amm), 15_600 ether);
-        amm.requestRandomNFT(keccak256("reserved-inventory"), 15_600 ether);
-        vm.stopPrank();
-
-        vm.startPrank(bob);
-        desk.approve(address(amm), 16_200 ether);
-        vm.expectRevert(DeskAMM.InventoryReserved.selector);
+        uint256 stakingBefore = desk.balanceOf(address(staking));
+        uint256 creatorBefore = desk.balanceOf(creator);
+        vm.prank(bob);
         amm.buySpecificNFT(tokenId, 16_200 ether);
-        vm.stopPrank();
 
-        (uint64 selectionBlock,,) = amm.randomRequests(creator);
-        vm.roll(uint256(selectionBlock) + 1);
-        amm.finalizeRandomNFT(creator);
-        assertEq(nft.ownerOf(tokenId), creator);
+        // The full 1,200 DESK specific-buy fee splits 70% stakers / 10% creator / 20% reserve.
+        assertEq(nft.ownerOf(tokenId), bob);
+        assertEq(desk.balanceOf(address(staking)) - stakingBefore, 840 ether);
+        assertEq(desk.balanceOf(creator) - creatorBefore, 120 ether);
+        assertEq(amm.inventoryLength(), 0);
     }
 
     function testAllowlistedModuleCannotInventCustodyOrRedirectRewards() public {

@@ -17,29 +17,15 @@ contract DeskAMM is Ownable, Pausable, ReentrancyGuard, IERC721Receiver {
 
     error MarketClosed();
     error InactiveNFT();
-    error EmptyInventory();
     error NotInInventory();
     error Slippage();
     error InsufficientReserve();
     error ZeroAddress();
-    error ExistingRandomRequest();
-    error NoRandomRequest();
-    error RandomnessNotReady();
-    error RandomnessExpired();
-    error InventoryReserved();
 
     uint256 public constant BASE_PRICE = 15_000 ether;
     uint256 public constant OPENING_RESERVE = 1_500_000 ether;
     uint256 public constant SELL_FEE = 600 ether;
-    uint256 public constant RANDOM_BUY_FEE = 600 ether;
     uint256 public constant SPECIFIC_BUY_FEE = 1_200 ether;
-    uint256 public constant FINALIZER_REWARD = 10 ether;
-
-    struct RandomRequest {
-        uint64 selectionBlock;
-        bytes32 commitment;
-        uint128 paid;
-    }
 
     IERC20 public immutable desk;
     IDeskfolk public immutable nft;
@@ -50,18 +36,11 @@ contract DeskAMM is Ownable, Pausable, ReentrancyGuard, IERC721Receiver {
 
     uint256[] private _inventory;
     mapping(uint256 => uint256) private _inventoryIndex;
-    mapping(address => RandomRequest) public randomRequests;
-    uint256 public outstandingRandomRequests;
     bool public opened;
 
     event MarketOpened(uint256 reserve);
     event NFTSold(uint256 indexed tokenId, address indexed seller, uint256 netAmount);
-    event NFTBought(
-        uint256 indexed tokenId, address indexed buyer, uint256 totalAmount, bool specific
-    );
-    event RandomBuyRequested(
-        address indexed buyer, uint256 indexed selectionBlock, bytes32 commitment
-    );
+    event NFTBought(uint256 indexed tokenId, address indexed buyer, uint256 totalAmount);
 
     constructor(
         address desk_,
@@ -121,71 +100,21 @@ contract DeskAMM is Ownable, Pausable, ReentrancyGuard, IERC721Receiver {
         emit NFTSold(tokenId, msg.sender, net);
     }
 
-    function requestRandomNFT(bytes32 commitment, uint256 maxIn)
-        external
-        whenNotPaused
-        nonReentrant
-    {
-        if (randomRequests[msg.sender].selectionBlock != 0) {
-            revert ExistingRandomRequest();
-        }
-        if (_inventory.length <= outstandingRandomRequests) revert InventoryReserved();
-        uint256 total = BASE_PRICE + RANDOM_BUY_FEE;
-        if (total > maxIn) revert Slippage();
-        desk.safeTransferFrom(msg.sender, address(this), total);
-        uint64 selectionBlock = uint64(block.number + 1);
-        randomRequests[msg.sender] = RandomRequest(selectionBlock, commitment, uint128(total));
-        ++outstandingRandomRequests;
-        emit RandomBuyRequested(msg.sender, selectionBlock, commitment);
-    }
-
-    /// @notice Anyone can finalize, so the buyer cannot reject an unfavorable result after paying.
-    function finalizeRandomNFT(address buyer)
-        external
-        whenNotPaused
-        nonReentrant
-        returns (uint256 tokenId)
-    {
-        RandomRequest memory request = randomRequests[buyer];
-        if (request.selectionBlock == 0) revert NoRandomRequest();
-        if (block.number <= request.selectionBlock) revert RandomnessNotReady();
-        bytes32 entropy = blockhash(request.selectionBlock);
-        if (entropy == bytes32(0)) revert RandomnessExpired();
-        uint256 index = uint256(keccak256(abi.encodePacked(entropy, request.commitment, buyer)))
-            % _inventory.length;
-        tokenId = _inventory[index];
-        delete randomRequests[buyer];
-        --outstandingRandomRequests;
-        _removeInventory(tokenId);
-        mandates.resumeAccrual(tokenId);
-        ownership.exitCustody(tokenId);
-        // No receiver callback means selection cannot be observed and reverted mid-finalization.
-        nft.transferFrom(address(this), buyer, tokenId);
-        desk.safeTransfer(msg.sender, FINALIZER_REWARD);
-        // The documented 70/10 staker/creator shares are calculated on the full market fee.
-        // Permissionless-finalizer compensation is charged against the AMM's retained share.
-        _distributeFee(RANDOM_BUY_FEE);
-        emit NFTBought(tokenId, buyer, request.paid, false);
-    }
-
+    /// @notice Buyers choose a portrait directly from AMM inventory. The market must already be
+    /// open, which only happens after a sell has funded inventory, so no separate open check on the
+    /// buy path can precede available inventory.
     function buySpecificNFT(uint256 tokenId, uint256 maxIn) external whenNotPaused nonReentrant {
+        if (!opened) revert MarketClosed();
         if (_inventoryIndex[tokenId] == 0) revert NotInInventory();
-        // Every paid random request must retain one fulfillable inventory slot. Specific buyers
-        // may only consume inventory that is not already economically reserved for those requests.
-        if (_inventory.length <= outstandingRandomRequests) revert InventoryReserved();
         uint256 total = BASE_PRICE + SPECIFIC_BUY_FEE;
         if (total > maxIn) revert Slippage();
-        _buy(tokenId, total, SPECIFIC_BUY_FEE, true);
-    }
-
-    function _buy(uint256 tokenId, uint256 total, uint256 fee, bool specific) internal {
         desk.safeTransferFrom(msg.sender, address(this), total);
         _removeInventory(tokenId);
         mandates.resumeAccrual(tokenId);
         ownership.exitCustody(tokenId);
         nft.safeTransferFrom(address(this), msg.sender, tokenId);
-        _distributeFee(fee);
-        emit NFTBought(tokenId, msg.sender, total, specific);
+        _distributeFee(SPECIFIC_BUY_FEE);
+        emit NFTBought(tokenId, msg.sender, total);
     }
 
     function _distributeFee(uint256 fee) internal {

@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- Removed the DeskAMM random-buy path entirely (`requestRandomNFT`, `finalizeRandomNFT`,
+  `RandomRequest`, `FINALIZER_REWARD`, `outstandingRandomRequests`, inventory reservation) as the
+  first `deskamm-r3` simplification. The AMM is now sell-selected / buy-selected only, with an
+  explicit market-open guard on buys. Updated tests, Fizz properties (dropped GL-09/SP-06/SP-07),
+  frontend controls and economic narrative (no "floor"; Anvil framed as reserve-limited secondary
+  market, activation as transferable ETF membership, loan default as forced discounted AMM sale).
+  Added an AMM reserve + approximate buy-capacity indicator to `/anvil`. Frontend revision gate
+  advanced to `deskamm-r3`. Economic numbers (base price, principal, POL share) intentionally
+  unchanged pending the three-scenario model.
+- Deployed the `deskamm-r3` suite to Robinhood testnet (17 contracts, all source-verified; clean
+  state, pristine reserves) and refreshed every address in `docs/ADDRESSES.md`, `.env.example` and
+  the frontend. The prior `deskamm-r2` suite and its manual #1–#4 positions are superseded.
+
+- Reconciled documentation with live testnet state after the tester completed reveal/activate/AMM/
+  staking on #1/#2; exercised the remaining loan and mock-ETF flows via the deployer on fresh #3/#4
+  (borrow→repay, an open loan for the liquidation check, and route→harvest→claim). Left #3 (open
+  loan), #4 (active) and #1 (staked) open for the real-clock liquidation, rebalance and withdrawal
+  checks. Receipts in `docs/DEPLOYMENT_LOG.md`.
+- Added `docs/ANALYSIS_QA.md`: an objective economic/logic review (underwater AMM floor vs activation
+  cost, missing DESK price source, over-engineered ETF/random-buy machinery) and a viability Q&A.
+
 - Established the Deskfolk specification, repository policy, testnet workflow, and documentation.
 - Implemented the fixed-supply token, NFT, renderer, mandate, ETF index, routing, AMM, staking and loan contracts.
 - Added unit, integration and fuzz coverage plus local and Robinhood testnet deployment workflows.

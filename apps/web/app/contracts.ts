@@ -15,10 +15,11 @@ export const contracts = {
 
 export const deployed = Object.values(contracts).every((item) => item !== zero);
 export const deploymentReady =
-  deployed && process.env.NEXT_PUBLIC_DEPLOYMENT_REVISION === "deskamm-r2";
+  deployed && process.env.NEXT_PUBLIC_DEPLOYMENT_REVISION === "deskamm-r3";
 
 export const erc20Abi = [
   { type: "function", name: "approve", stateMutability: "nonpayable", inputs: [{ name: "spender", type: "address" }, { name: "amount", type: "uint256" }], outputs: [{ type: "bool" }] },
+  { type: "function", name: "balanceOf", stateMutability: "view", inputs: [{ name: "account", type: "address" }], outputs: [{ type: "uint256" }] },
 ] as const;
 
 export const nftAbi = [
@@ -42,9 +43,9 @@ export const mandateAbi = [
 
 export const ammAbi = [
   { type: "function", name: "sellNFT", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }, { name: "minOut", type: "uint256" }], outputs: [] },
-  { type: "function", name: "requestRandomNFT", stateMutability: "nonpayable", inputs: [{ name: "commitment", type: "bytes32" }, { name: "maxIn", type: "uint256" }], outputs: [] },
-  { type: "function", name: "finalizeRandomNFT", stateMutability: "nonpayable", inputs: [{ name: "buyer", type: "address" }], outputs: [{ name: "tokenId", type: "uint256" }] },
   { type: "function", name: "buySpecificNFT", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }, { name: "maxIn", type: "uint256" }], outputs: [] },
+  { type: "function", name: "isOpen", stateMutability: "view", inputs: [], outputs: [{ type: "bool" }] },
+  { type: "function", name: "inventoryLength", stateMutability: "view", inputs: [], outputs: [{ type: "uint256" }] },
 ] as const;
 
 export const stakingAbi = [
