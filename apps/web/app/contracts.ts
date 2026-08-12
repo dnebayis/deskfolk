@@ -6,6 +6,7 @@ const address = (value?: string) => (value?.startsWith("0x") && value.length ===
 export const contracts = {
   desk: address(process.env.NEXT_PUBLIC_DESK_TOKEN),
   nft: address(process.env.NEXT_PUBLIC_DESKFOLK_NFT),
+  ownership: address(process.env.NEXT_PUBLIC_BENEFICIAL_OWNER_REGISTRY),
   mandates: address(process.env.NEXT_PUBLIC_MANDATE_REGISTRY),
   amm: address(process.env.NEXT_PUBLIC_DESK_AMM),
   staking: address(process.env.NEXT_PUBLIC_STAKING_VAULT),
@@ -24,6 +25,13 @@ export const nftAbi = [
   { type: "function", name: "mint", stateMutability: "payable", inputs: [{ name: "quantity", type: "uint256" }], outputs: [] },
   { type: "function", name: "finalizeSeed", stateMutability: "nonpayable", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [{ name: "seed", type: "uint256" }] },
   { type: "function", name: "approve", stateMutability: "nonpayable", inputs: [{ name: "to", type: "address" }, { name: "tokenId", type: "uint256" }], outputs: [] },
+  { type: "function", name: "ownerOf", stateMutability: "view", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [{ name: "owner", type: "address" }] },
+  { type: "function", name: "tokenURI", stateMutability: "view", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [{ name: "uri", type: "string" }] },
+] as const;
+
+export const ownershipAbi = [
+  { type: "function", name: "beneficialOwner", stateMutability: "view", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [{ name: "owner", type: "address" }] },
+  { type: "function", name: "custodianOf", stateMutability: "view", inputs: [{ name: "tokenId", type: "uint256" }], outputs: [{ name: "custodian", type: "address" }] },
 ] as const;
 
 export const mandateAbi = [

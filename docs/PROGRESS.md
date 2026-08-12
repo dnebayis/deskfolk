@@ -25,5 +25,7 @@
 - [x] Complete a 500,000-call Medusa pass and correct its single harness-only assertion class.
 - [ ] Re-run the full external fuzz campaign outside this Codex task; the app blocks active security-tool sessions.
 - [x] Redeploy the locally corrected AMM suite to Robinhood testnet and refresh every public address.
+- [x] Add wallet/beneficial-owner NFT galleries, onchain previews and portrait-based action selection.
+- [x] Fund the manual-test wallet with 100,000 testnet DESK.
 - [ ] Repeat time-gated operations on the public testnet after their real deadlines.
 - [ ] Mainnet readiness approved.

@@ -53,3 +53,10 @@
   refreshed the frontend environment template and restored the `deskamm-r2` transaction guard.
 - Stored the testnet deployer key only in the local gitignored `.env`, while retaining the encrypted
   keystore as recovery material; no credential or broadcast cache is tracked by Git.
+- Added an indexer-free Deskfolk gallery that discovers wallet and beneficial-owner positions from
+  transfer logs, renders onchain portrait previews and replaces typed IDs across product actions.
+- Replaced `FINALIZE ART` with an explained per-portrait `REVEAL ART` flow and changed mint quantity
+  labels from words to `1` and `2`.
+- Expanded `/docs` into a complete operational guide with economics, lifecycle, custody, random-buy,
+  liquidation, risk and all canonical/test-only contract addresses.
+- Funded the designated manual-test wallet with 100,000 testnet DESK and recorded the receipt.

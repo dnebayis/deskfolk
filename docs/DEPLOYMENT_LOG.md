@@ -40,8 +40,15 @@ documented 70/20/10 fee split to the full random-buy fee. Every receipt returned
 | 99903450 | Fund corrected AMM reserve | `0xcf8e052090b18bccf7781af1cb75d1934c1e9d71881611d472d4172e10c676a9` | Success |
 | 99903469 | Fund corrected loan reserve | `0x493fce16023c0816a268037f2a1e4f05705ecd2f0577c4fb23b6348c3b8b00a1` | Success |
 
-The public manual-flow state starts clean: no NFTs have been minted or activated in this suite.
-The canonical addresses are recorded in `docs/ADDRESSES.md` and the frontend environment template.
+The public manual-flow began from a clean state. The canonical addresses are recorded in
+`docs/ADDRESSES.md` and the frontend environment template.
+
+## Manual-test funding
+
+| Block | Operation | Transaction hash | Result |
+| ---: | --- | --- | --- |
+| 99911653 | Manual wallet mints Deskfolk #1 and #2 | `0x38e012fc8a41478411564c25293c3a303665199616c7f1b1e8307ff0703ade55` | Success; both portraits await seed reveal |
+| 99914017 | Transfer 100,000 testnet DESK to `0xeDD27a2E9ac8358411FFD91Cb0F0947CA59fbdee` | `0xfe0f6f44f65b0a871a1c6584724de00d4394a5a54e4688b2ba5481fe9ad3436b` | Success; recipient balance 100,000 DESK |
 
 All rows below were executed by `0x346827F28c5a824CFfBbdEaaed5282AFB8C75361` on Robinhood
 Chain testnet (`46630`) on 2026-08-12. Every receipt returned status `1`.

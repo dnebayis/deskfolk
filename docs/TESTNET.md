@@ -12,9 +12,9 @@ may be printed, shared or committed.
 
 ## Current deployment
 
-> **Superseded — do not use for new testing.** Local DeskAMM bytecode now reserves inventory for
-> paid random requests and calculates the 70/10 fee shares from the full random-buy fee. Redeploy the
-> suite and replace every address before resuming public flows.
+> **Current and source-verified.** This suite reserves inventory for paid random requests and
+> calculates fee shares from the full random-buy fee. The canonical addresses are in
+> `docs/ADDRESSES.md`.
 
 The mock-backed suite was deployed on 2026-08-12 from
 `0x346827F28c5a824CFfBbdEaaed5282AFB8C75361`. All 29 deployment and setup receipts succeeded.
@@ -22,22 +22,19 @@ Contract addresses and transaction-level records are in `docs/ADDRESSES.md` and
 `docs/DEPLOYMENT_LOG.md`. The current 2026-08-12 suite contains the corrected DeskAMM inventory and
 fee accounting; all 17 deployed contracts are source-verified on the testnet explorer.
 
-The current security-hardened public flow has minted and activated SGOV and QQQ managers, routed 1,000 mock USD, purchased
-and distributed 300 units of each selected mock ETF, claimed SGOV, round-tripped a manager through
-the AMM, staked it while retaining beneficial ownership, and borrowed/repaid against the second NFT.
-It ran in two phases so each NFT seed was finalized only after its future reveal block. All 25 flow
-transactions succeeded; hashes and blocks are recorded in `docs/DEPLOYMENT_LOG.md`.
+The corrected suite started with no minted NFTs. The manual tester wallet minted #1 and #2 and was
+funded with 100,000 testnet DESK. Both portraits currently await their permissionless art reveal.
+The prior suites completed mint,
+future-block art reveal, activation, mock revenue routing, mock ETF harvest/claim, AMM round-trip,
+staking and loan repayment; those historical hashes remain in `docs/DEPLOYMENT_LOG.md`.
 
-Observed post-flow state:
+Current starting state:
 
-- NFT supply: 2; DESK supply: 999,955,000 after two 22,500 burns.
-- Accruing lane counts: one SGOV and one QQQ.
-- Deskfolk #1 is held by the staking vault with the deployer recorded as beneficiary.
-- Deskfolk #2 is back in the deployer's wallet after repayment.
-- AMM inventory is empty and the deployer received 300 mock SGOV.
+- NFT supply: 2; Deskfolk #1 and #2 belong to the manual tester wallet.
+- DESK supply: 1,000,000,000; neither portrait has been activated yet.
+- AMM reserve: 1,500,000 DESK; loan reserve: 500,000 DESK.
+- AMM inventory and every ETF lane population are empty.
 
-Remaining time-gated public checks are rebalance after 30 days, staking withdrawal after 24 hours,
-and overdue loan liquidation after term plus grace. A Robinhood-state fork advanced those clocks
-and verified all three against the canonical deployed bytecode: #1 returned from staking after 24
-hours, #2 rebalanced from QQQ to SPY without historical capture, and an overdue #2 was sold into the
-AMM while the keeper received exactly 150 DESK. The same boundaries are covered by local tests.
+The new suite still needs its public manual flow and real-clock checks: staking withdrawal after 24
+hours, overdue liquidation after the selected term plus three-day grace, and rebalance after 30
+days. Local and time-advanced fork tests already cover those boundaries.

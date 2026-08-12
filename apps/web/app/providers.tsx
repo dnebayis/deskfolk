@@ -10,7 +10,7 @@ export const robinhoodTestnet = {
   id: 46_630,
   name: "Robinhood Chain Testnet",
   nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
-  rpcUrls: { default: { http: ["https://rpc.testnet.chain.robinhood.com"] } },
+  rpcUrls: { default: { http: [process.env.NEXT_PUBLIC_RPC_URL || "https://rpc.testnet.chain.robinhood.com"] } },
   blockExplorers: { default: { name: "Robinhood Explorer", url: "https://explorer.testnet.chain.robinhood.com" } },
   testnet: true,
 } as const;
@@ -23,7 +23,7 @@ const connectors = connectorsForWallets([{ groupName: "Browser", wallets: [injec
 const config = createConfig({
   chains: [robinhoodTestnet],
   connectors,
-  transports: { [robinhoodTestnet.id]: http() },
+  transports: { [robinhoodTestnet.id]: http(process.env.NEXT_PUBLIC_RPC_URL) },
   ssr: true,
 });
 

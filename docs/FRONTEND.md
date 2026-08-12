@@ -22,3 +22,17 @@ Final browser QA exercised every top-level route at desktop size and repeated `/
 at a 360×800 viewport. Navigation, active states, transaction controls, canonical-address links and
 responsive layout rendered without browser-console errors. Evidence is stored under
 `output/playwright/`.
+
+Wallet-owned Deskfolk are discovered from onchain ERC-721 transfer logs starting at the canonical
+deployment block. The reader resolves current owner plus beneficial owner so directly held, staked
+and loan-custodied positions appear in one portrait shelf. Metadata data URIs are decoded locally;
+no NFT indexer or server API is required. RPC log reads are split into 2,000-block windows for
+provider compatibility.
+
+Pending seeds appear as `ART PENDING` rather than a broken image. The card exposes `REVEAL ART`,
+which finalizes the immutable portrait after its future block has passed. Activation, portfolio,
+staking, loan and sell actions use the selected portrait instead of requiring a typed token ID.
+Desk AMM inventory has an independent portrait selector for specific purchases.
+
+Production RPC is configured only through `NEXT_PUBLIC_RPC_URL`. Provider-key URLs belong in the
+Vercel environment or ignored local files and must not be committed.
